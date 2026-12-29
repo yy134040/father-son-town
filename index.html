@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>父子小镇 · 引擎小样2</title>
+<title>父子小镇 · 大世界</title>
 <style>
 /* STYLE 表（isometric-art-direction）：2:1 等距投影；光源左上暖光；
    色板：深青黑#0B2226 面板#10282C 米白#F0E6D2 金#D9A84E 橙#F0A84E
@@ -131,6 +131,59 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B2226;font-family:
 .info-body{padding:4px 14px 16px;font-size:13px;line-height:1.9;overflow-y:auto}
 .info-body .ghostbtn{margin:4px 6px 4px 0}
 @media (min-width:900px){#interiorScene{height:250px}.sheet{width:min(480px,60vw)}}
+
+/* 大世界框架：任务卡/面板/背包格/手机/成长/日历（同类统一固定尺寸） */
+#questCard{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:6px;z-index:19;
+ padding:5px 9px;font-size:11px;max-width:56vw}
+#questCard b{color:#E8C98A;display:block;font-size:11.5px}
+#questCard span{opacity:.88}
+#interactBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);z-index:25;
+ padding:9px 13px;font-size:13px;color:#F3E5C3;cursor:pointer;display:none}
+.panel-sheet{width:min(460px,96vw);height:min(86dvh,760px);max-height:86dvh}
+#panelTabs{display:none;gap:4px;padding:0 10px 6px}
+#panelTabs button{flex:1;background:rgba(22,50,58,.9);border:1px solid rgba(217,168,78,.3);
+ color:#cfd6cf;font-size:12.5px;padding:7px 2px;border-radius:7px;cursor:pointer}
+#panelTabs button.on{background:#23484e;color:#7fe3d4;font-weight:700}
+#panelBody{padding:2px 12px 16px;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;font-size:13px}
+.rowline{padding:7px 2px;line-height:1.65;border-bottom:1px solid rgba(255,255,255,.06)}
+.wide{width:100%;margin-top:9px;display:block}
+.bag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 0}
+.bag-cell{height:86px;background:rgba(22,50,58,.85);border:1px solid rgba(217,168,78,.3);
+ border-radius:10px;color:#F0E6D2;cursor:pointer;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:2px;padding:4px;overflow:hidden}
+.bag-cell.empty{opacity:.35;cursor:default}
+.bag-cell .bic{font-size:26px;line-height:1}
+.bag-cell .bnm{font-size:11.5px;font-weight:600;text-align:center;line-height:1.25}
+.bag-cell .bct{font-size:10.5px;color:#E8C98A;text-align:center;line-height:1.25}
+.msg{background:rgba(22,50,58,.85);border:1px solid rgba(255,255,255,.07);border-radius:9px;
+ padding:8px 11px;margin-bottom:7px}
+.msg.unread{border-color:#D9A84E}
+.msg b{color:#E8C98A;font-size:12.5px}.msg span{float:right;font-size:10.5px;color:#A8B0A8}
+.msg p{font-size:13px;line-height:1.55;margin-top:2px}
+.weather-big{display:flex;align-items:center;gap:12px;padding:14px 4px;font-size:44px}
+.weather-big b{font-size:24px;color:#F3E5C3}.weather-big span{font-size:12px;opacity:.85}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:8px 0}
+.cal-cell{height:42px;background:rgba(22,50,58,.85);border-radius:8px;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;font-size:13px}
+.cal-cell.cur{border:2px solid #D9A84E;color:#E8C98A;font-weight:700}
+.cal-cell span{font-size:13px}
+.skill-row{display:flex;align-items:center;gap:10px;padding:9px 2px;
+ border-bottom:1px solid rgba(255,255,255,.06)}
+.skill-row .sic{font-size:24px;width:34px;text-align:center;flex:none}
+.skill-row .smid{flex:1}.skill-row .smid b{font-size:13.5px}
+.sbar{height:8px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:4px;overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:4px}
+.skill-row .sexp{font-size:11.5px;color:#A8B0A8;flex:none;width:52px;text-align:right}
+.pin-input{width:100%;background:rgba(10,30,34,.9);border:1px solid rgba(217,168,78,.45);
+ border-radius:8px;color:#F0E6D2;padding:11px;font-size:18px;text-align:center;letter-spacing:8px;outline:none}
+.event-sheet{width:min(400px,94vw)}
+#eventText{padding:2px 16px 8px;font-size:14.5px;line-height:1.7}
+#eventChoices{padding:4px 14px 16px}
+.navbtn{position:relative}
+#clockCard .d{font-size:9.5px;white-space:nowrap}
+.bars{width:32px}
+#phoneBadge{position:absolute;top:0;right:4px;min-width:15px;height:15px;border-radius:8px;
+ background:#c0392b;color:#fff;font-size:10px;display:none;align-items:center;justify-content:center;padding:0 3px}
 </style>
 </head>
 <body>
@@ -141,6 +194,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B2226;font-family:
   <div id="coinCard" class="card"><div class="c" id="coinTxt">🪙 50</div><div class="s" id="closeTxt">亲密度 10</div></div>
 </div>
 <div id="minimap" class="card"><canvas id="miniCanvas" width="172" height="108"></canvas></div>
+<div id="questCard" class="card"></div>
+<button id="interactBtn" class="card">💛 父子互动</button>
 <div id="introCard" class="card">
   <h3 class="serif" id="introName">商店</h3>
   <p id="introText"></p>
@@ -156,9 +211,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B2226;font-family:
     <button class="map-tool" data-close="mapModal">✕</button></div>
   <div class="map-title serif">父子小镇地图</div>
   <div class="map-tabs" id="mapRegions">
-    <button class="on" data-region="town">小镇</button>
-    <button class="locked" data-region="river">河边 🔒</button>
-    <button class="locked" data-region="hill">山坡 🔒</button>
+    <button class="on" data-region="town">小镇中心</button>
+    <button data-region="river">河边</button>
+    <button data-region="hill">山坡</button>
   </div>
   <div class="map-cats" id="mapCats"></div>
   <div class="map-viewbar">
@@ -197,102 +252,294 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0B2226;font-family:
   <div class="sheet-head"><h2 class="serif">共同目标</h2><button class="x" data-close="goalModal">✕</button></div>
   <div id="goalBody" style="padding:2px 14px 16px;font-size:13px;line-height:1.8"></div>
 </div></div>
+<div class="modal" id="panelModal"><div class="sheet panel-sheet">
+  <div class="sheet-head"><h2 class="serif" id="panelTitle">面板</h2><button class="x" data-close="panelModal">✕</button></div>
+  <div id="panelTabs"></div>
+  <div id="panelBody"></div>
+</div></div>
+<div class="modal" id="eventModal"><div class="sheet event-sheet">
+  <div class="sheet-head"><h2 class="serif" id="eventTitle">事件</h2></div>
+  <div id="eventText"></div><div id="eventChoices"></div>
+</div></div>
 <div id="toast" class="card"><div class="tt" id="toastTitle"></div><div id="toastBody"></div></div>
 <div id="startScreen">
   <div class="sun"></div>
   <h1 class="serif">父子小镇</h1>
-  <div class="sub">引擎小样2 · 一条街</div>
+  <div class="sub">综合大世界 · 小镇中心 / 河边 / 山坡</div>
   <button class="wood serif" id="btnContinue">继续小镇<small id="continueSub"></small></button>
   <button class="wood serif" id="btnRestart">重新开始</button>
 </div>
 <script>
 "use strict";
-/* 父子小镇 · 引擎小样
-   技能管线（using-isometric-skills 路由）：美术方向→精灵→图集→引擎→玩法→打磨 */
-const TW=96, TH=48, MAP_W=46, MAP_H=36;
-const BOUNDS={c0:3,c1:42,r0:4,r1:31};
-const SAVE_KEY="fuzi-town-engine-save-v1";
+/* ================================================================
+   父子小镇 · 大世界框架版
+   架构原则（life-sim-content-system）：内容全部数据驱动。
+   加地点/行动/事件/物品/NPC 只往注册表加行，不改引擎。
+   注册表：DISTRICTS / LOCATIONS / NPCS / ACTIONS / EVENTS /
+           ITEMS / SKILLS / QUESTS / SHOPS
+   统一 effects 结算：time_min/coins/stamina/mood/satiety/health/
+   closeness/favor/skill/items_add/items_use/goal
+   ================================================================ */
+const TW=96, TH=48, MAP_W=100, MAP_H=76;
+const BOUNDS={c0:3,c1:96,r0:4,r1:71};
+const SAVE_KEY="fuzi-town-world-save-v2";
+const OLD_SAVE_KEY="fuzi-town-engine-save-v1";
 
-/* 地图数据（tilemap-data-format：JSON 分层 ground/objects/walkable/triggers） */
-const MAP={version:1,w:MAP_W,h:MAP_H,layers:{ground:[],objects:[],walkable:[],triggers:[]}};
-const LOCATIONS=[
- {id:"home",name:"家",icon:"home",col:7,row:9,w:4,d:3,door:{col:9,row:12.6},style:"home",intro:"红顶小屋，院子里有棵桂花树。回家吃饭休息，补充体力。",npc:"npc_granny"},
- {id:"school",name:"学校",icon:"book",col:15,row:8,w:5,d:4,door:{col:17.5,row:12.6},style:"school",intro:"钟楼下的小学，教室里飘着粉笔灰的味道。上课答题有奖励。",npc:"npc_teacher"},
- {id:"park",name:"公园",icon:"tree",col:24,row:8,w:5,d:4,door:{col:26.5,row:12.6},style:"park",intro:"凉亭、秋千和一片草坪，傍晚最热闹。",npc:"npc_dog"},
- {id:"shop",name:"商店",icon:"shop",col:10,row:21,w:4,d:3,door:{col:12,row:24.6},style:"shop",intro:"面包和日用品都有，阿姨记性特别好，帮忙搬货能赚钱。",npc:"npc_aunt"},
- {id:"library",name:"图书馆",icon:"library",col:19,row:21,w:5,d:3,door:{col:21.5,row:24.6},style:"library",intro:"柱廊后面很安静，看书能涨心情，爷爷守着旧书架。",npc:"npc_grandpa"},
- {id:"ball",name:"球场",icon:"ball",col:29,row:21,w:6,d:4,door:{col:32,row:25.6},style:"ball",intro:"新刷的球场线，阿哲每天放学都在这儿练投篮。",npc:"npc_friend"}
+/* ---------- 区域注册表 ---------- */
+const DISTRICTS={
+ town:{id:"town",name:"小镇中心",cols:[3,41],rows:[4,72],desc:"学校、商店和家都在这里"},
+ river:{id:"river",name:"河边",cols:[41,71],rows:[4,72],desc:"小河、公园和码头，桥在三条大路上"},
+ hill:{id:"hill",name:"山坡",cols:[71,97],rows:[4,72],desc:"农场、果园和观景台，台阶路上去"}
+};
+/* ---------- 地点注册表 ----------
+   字段：id/name/district/cat/col/row/w/d(占地)/open(开放式无建筑阻挡)
+   style 变体参数：wall/roof/h/roofType/awning/columns/tower/sign
+   npc 驻场NPC，acts 行动行 [名称,图标,分钟,effects,选项{who,quiz,desc}]
+   门口 door 自动算：占地南边中点外 0.6 格（也可显式给 door） */
+const LOC_DEFS=[
+ // ===== 小镇中心 =====
+ ["home","家","town","生活",6,8,4,3,"⌂","home","红顶小屋，院子里有桂花树。回家吃饭休息，补充体力。","npc_granny",
+  {wall:"#c9a06b",roof:"#B33A32",h:150,roofType:"pitch",sign:"#5A3A22"},
+  [["回家吃饭","food",30,{satiety:40,stamina:25,mood:4}],["沙发上歇一会儿","rest",30,{stamina:22,mood:3}],["一起做手工","help",60,{mood:8,closeness:3,skill:{craft:12}}]]],
+ ["school","学校","town","学习",14,7,5,4,"✎","book","钟楼下的小学，教室里飘着粉笔灰的味道。上课答题有奖励。","npc_teacher",
+  {wall:"#b98a5e",roof:"#7a4a3a",h:205,roofType:"pitch",tower:true,sign:"#243A3A"},
+  [["上课答题","book",120,{stamina:-10,satiety:-10,mood:5,coins:15,skill:{math:14,chinese:10}},{who:["son"],quiz:true}],
+   ["帮老师整理图书角","help",60,{stamina:-8,mood:6,coins:20,favor:1}],
+   ["操场晨练","ball",40,{stamina:-12,health:6,mood:6,skill:{sport:10}}]]],
+ ["library","图书馆","town","学习",27,8,5,3,"▦","library","柱廊后面很安静，看书涨心情，爷爷守着旧书架。","npc_grandpa",
+  {wall:"#b3a284",roof:"#6a5a44",h:185,roofType:"flat",columns:true,sign:"#243A3A"},
+  [["看一本故事书","book",60,{stamina:-5,mood:10,skill:{chinese:12}},{quiz:"chinese"}],
+   ["帮爷爷上架旧书","help",60,{stamina:-8,coins:20,mood:5,favor:1}],
+   ["英语绘本角","book",45,{stamina:-4,mood:7,skill:{english:12}},{quiz:"english"}]]],
+ ["supermarket","超市","town","生活",6,24,5,3,"🛒","shop","货架一排排，推着小车慢慢逛，买菜买日用品。","npc_clerk",
+  {wall:"#a8b8a0",roof:"#3E7A6B",h:160,roofType:"flat",awning:true,sign:"#2F5D4A"},
+  [["买一周的菜","food",30,{coins:-45,satiety:10,mood:4,items_add:["vegetable"]}],
+   ["帮理货员摆货架","work",90,{stamina:-16,coins:55,mood:2}]]],
+ ["shop","商店","town","购物",14,24,4,3,"⚖","shop","面包和日用品都有，阿姨记性特别好，帮忙搬货能赚钱。","npc_aunt",
+  {wall:"#c08a54",roof:"#8c5a34",h:165,roofType:"flat",awning:true,sign:"#B33A32"},
+  [["帮阿姨搬货","work",120,{stamina:-20,satiety:-12,coins:80,mood:-2},{who:["dad"]}],
+   ["买个热面包","food",10,{coins:-8,satiety:22,stamina:8,mood:5}]]],
+ ["bookstore","书店","town","学习",27,24,4,3,"📚","book","新书有股油墨香，靠窗的位置能看一下午。","npc_bookseller",
+  {wall:"#c4b090",roof:"#5a6a8c",h:155,roofType:"pitch",awning:true,sign:"#34455e"},
+  [["翻新到的漫画","book",40,{mood:9,skill:{chinese:6}}],
+   ["参加读书会","book",90,{stamina:-6,mood:8,skill:{chinese:14,social:8}},{quiz:"chinese"}],
+   ["帮店主贴价签","help",60,{stamina:-8,coins:25,mood:3}]]],
+ ["hospital","医院","town","生活",6,44,5,3,"✚","help","白墙红十字，医生说话轻轻的。体检、看小毛病都来这儿。","npc_doctor",
+  {wall:"#d8dcd2",roof:"#8aa8a0",h:190,roofType:"flat",sign:"#B33A32"},
+  [["做个体检","help",60,{coins:-30,health:25,mood:3}],
+   ["陪爷爷量血压","help",40,{mood:6,closeness:2,skill:{social:8},favor:1}],
+   ["买维生素","food",10,{coins:-18,items_add:["vitamin"]}]]],
+ ["market","菜市场","town","生活",14,44,5,3,"🥬","shop","清晨最热闹，摊主吆喝，菜叶子上还挂着水珠。","npc_farmer_wang",
+  {wall:"#b8a878",roof:"#7A9A3E",h:140,roofType:"flat",awning:true,sign:"#4a6a2a"},
+  [["挑新鲜蔬菜","food",30,{coins:-28,satiety:8,mood:5,items_add:["vegetable"]}],
+   ["帮摊主搬筐子","work",60,{stamina:-14,coins:40,mood:3}],
+   ["尝一口现切西瓜","food",10,{coins:-6,satiety:14,mood:7}]]],
+ ["barber","理发店","town","生活",27,44,4,3,"✂","rest","转椅吱呀响，剪完头整个人都精神了。","npc_barber",
+  {wall:"#a89ab8",roof:"#5a4a7a",h:150,roofType:"pitch",sign:"#3a2f52"},
+  [["剪个新发型","rest",45,{coins:-25,mood:12}],
+   ["洗头按摩","rest",30,{coins:-15,stamina:10,mood:8}]]],
+ ["post","邮局","town","生计",6,64,4,3,"✉","work","绿邮筒立在门口，寄信、取包裹、买明信片。","npc_postman",
+  {wall:"#a8bfa8",roof:"#2F6B4A",h:155,roofType:"flat",sign:"#1f4a32"},
+  [["帮邮递员分信","work",90,{stamina:-14,coins:60,mood:3,skill:{social:6}}],
+   ["寄一张明信片","help",15,{coins:-5,mood:6,closeness:1}],
+   ["取家里的包裹","shop",15,{mood:5,items_add:["snack_box"]}]]],
+ ["station","车站","town","生计",14,64,6,3,"🚌","walk","公交站牌和候车亭，去远地方从这里出发。","npc_driver",
+  {wall:"#9ab0b8",roof:"#3a5a6a",h:170,roofType:"flat",columns:true,sign:"#243A3A"},
+  [["帮司机擦车窗","work",60,{stamina:-12,coins:45,mood:2}],
+   ["看站牌认路线","book",20,{mood:4,skill:{social:6,chinese:4}}],
+   ["买瓶水等车","food",10,{coins:-4,satiety:10}]]],
+ ["fire","消防站","town","生计",27,64,5,3,"🔥","help","红门大开，消防车擦得锃亮。参观要提前约。","npc_fireman",
+  {wall:"#c8b8a8",roof:"#B33A32",h:180,roofType:"flat",sign:"#8c2a24"},
+  [["参观消防车","play",60,{mood:11,skill:{sport:6,social:6},favor:1}],
+   ["学打绳结","help",45,{stamina:-6,skill:{craft:12},mood:6}],
+   ["帮忙洗消防车","work",60,{stamina:-14,coins:35,mood:5}]]],
+ // ===== 河边 =====
+ ["park","公园","river","休闲",44,7,5,4,"♣","tree","凉亭、秋千和一片草坪，傍晚最热闹。","npc_dog",
+  {wall:"#a8b08a",roof:"#5E8F4E",h:105,roofType:"pavilion",sign:"#2F5D3A"},
+  [["荡秋千放风筝","play",60,{stamina:-8,mood:12,closeness:2}],
+   ["帮忙捡落叶","help",60,{stamina:-10,coins:25,mood:4}],
+   ["草坪野餐","food",60,{satiety:20,mood:10,closeness:3}]]],
+ ["playground","游乐场","river","休闲",61,7,5,4,"🎡","play","旋转木马和滑梯，笑声隔着河都能听见。","npc_clown",
+  {wall:"#d8a8b8",roof:"#c45a7a",h:150,roofType:"pavilion",sign:"#8c3a52"},
+  [["坐旋转木马","play",30,{coins:-20,mood:14,closeness:2}],
+   ["玩大滑梯","play",40,{stamina:-10,mood:12,skill:{sport:8}}],
+   ["帮管理员检票","work",90,{stamina:-10,coins:50,mood:5}]]],
+ ["ball","球场","river","休闲",44,24,5,4,"◎","ball","新刷的球场线，阿哲每天放学都在这儿练投篮。","npc_friend",
+  {wall:"#8c9a6a",roof:"#5E8F4E",h:60,roofType:"hoop",sign:"#2F5D3A"},
+  [["投篮练习","ball",60,{stamina:-15,satiety:-10,mood:10,closeness:2,skill:{sport:14}}],
+   ["父子一对一","ball",45,{stamina:-14,mood:11,closeness:4,skill:{sport:10}}],
+   ["帮捡球整理器材","help",30,{stamina:-6,coins:15,mood:4}]]],
+ ["cinema","电影院","river","休闲",61,24,5,3,"🎬","play","爆米花香味飘到街上，新片海报一周一换。","npc_usher",
+  {wall:"#8a7a9a",roof:"#4a3a5e",h:185,roofType:"flat",awning:true,sign:"#2f2440"},
+  [["看一场动画电影","play",120,{coins:-50,mood:15,closeness:3,satiety:-8}],
+   ["帮贴新海报","help",40,{stamina:-6,coins:20,mood:4}]]],
+ ["pool","游泳馆","river","休闲",44,44,5,3,"🏊","play","蓝瓷砖池子，水声哗啦啦，救生员哨子挂脖子上。","npc_coach",
+  {wall:"#a8c8d0",roof:"#2E7A8C",h:165,roofType:"flat",columns:true,sign:"#1f5563"},
+  [["游泳锻炼","play",60,{stamina:-16,health:10,mood:11,skill:{sport:14}}],
+   ["学新泳姿","play",90,{stamina:-18,mood:9,skill:{sport:18},favor:1}],
+   ["池边吃冰棍","food",15,{coins:-6,satiety:8,mood:7}]]],
+ ["dock","河边码头","river","休闲",61,44,5,3,"⚓","walk","小船系在木桩上，渔夫收网，晚霞落在水面上。","npc_fisherman",
+  {wall:"#a8906a",roof:"#6a5a3a",h:130,roofType:"pitch",sign:"#4a3d24"},
+  [["坐小船游河","play",60,{coins:-35,mood:13,closeness:3}],
+   ["学钓鱼","help",90,{stamina:-8,mood:9,skill:{craft:8},items_add:["fish"]}],
+   ["帮渔夫收网","work",60,{stamina:-14,coins:45,mood:4}]]],
+ ["cake","蛋糕店","river","购物",44,64,4,3,"🍰","food","橱窗里摆着奶油蛋糕，甜香能飘半条街。","npc_baker",
+  {wall:"#e0c8b0",roof:"#c48a6a",h:150,roofType:"pitch",awning:true,sign:"#8c5a3a"},
+  [["买块小蛋糕","food",10,{coins:-22,satiety:16,mood:10}],
+   ["学裱花","help",60,{stamina:-6,mood:9,skill:{craft:12},favor:1}],
+   ["订生日蛋糕","shop",15,{coins:-88,mood:8,closeness:2,items_add:["birthday_cake"]}]]],
+ ["flower","花店","river","购物",61,64,4,3,"🌸","tree","门口一排花桶，向日葵朝着太阳。","npc_florist",
+  {wall:"#c8d8b0",roof:"#7A9A3E",h:145,roofType:"pitch",awning:true,sign:"#4a6a2a"},
+  [["买束向日葵","shop",10,{coins:-30,mood:9,items_add:["sunflower"]}],
+   ["帮浇花修剪","help",45,{stamina:-8,coins:25,mood:7}],
+   ["学插一小瓶花","help",50,{mood:8,skill:{craft:10},closeness:2}]]],
+ // ===== 山坡 =====
+ ["farm","农场","hill","生计",74,7,5,4,"🌾","tree","菜畦一垄垄，鸡鸭在院里散步，山风带着土香。","npc_farmer_li",
+  {wall:"#c0a878",roof:"#8c6a34",h:140,roofType:"pitch",sign:"#5e4620"},
+  [["帮忙浇菜","work",90,{stamina:-18,satiety:-12,coins:65,mood:5,health:4}],
+   ["捡鸡蛋","help",40,{stamina:-8,mood:8,items_add:["egg"]}],
+   ["喂小鸡小鸭","play",30,{mood:10,closeness:2,skill:{social:5}}]]],
+ ["orchard","果园","hill","生计",86,7,5,4,"🍎","tree","苹果树排成行，秋天红彤彤一片。","npc_orchard",
+  {wall:"#a8c088",roof:"#5E8F4E",h:105,roofType:"pavilion",sign:"#3a5e2a"},
+  [["帮忙摘苹果","work",90,{stamina:-16,coins:60,mood:6,items_add:["apple"]}],
+   ["树下乘凉吃果子","food",30,{satiety:14,mood:9,stamina:8}],
+   ["给果树修枝","help",60,{stamina:-12,coins:40,skill:{craft:8}}]]],
+ ["workshop","工坊","hill","生计",74,24,5,3,"🔨","work","木屑和机油味，师傅的手艺在镇上数一数二。","npc_carpenter",
+  {wall:"#b09070",roof:"#6a4a30",h:160,roofType:"flat",sign:"#453020"},
+  [["学做小木凳","help",90,{stamina:-12,mood:9,skill:{craft:18},favor:1}],
+   ["帮忙打磨木料","work",90,{stamina:-16,coins:70,mood:3}],
+   ["修好家里的椅子","help",45,{stamina:-8,mood:7,closeness:2,skill:{craft:10}}]]],
+ ["interest","兴趣班","hill","学习",86,24,5,3,"🎨","book","画画、书法、机器人，教室里全是小朋友的作品。","npc_art_teacher",
+  {wall:"#d0b8c8",roof:"#8c5a7a",h:160,roofType:"pitch",awning:true,sign:"#5e3a52"},
+  [["上绘画课","book",90,{stamina:-6,mood:10,skill:{craft:16,chinese:4}}],
+   ["机器人小课堂","book",90,{stamina:-8,mood:9,skill:{math:14,craft:8}},{quiz:true}],
+   ["书法练习","book",60,{stamina:-5,mood:7,skill:{chinese:14}}]]],
+ ["toy","玩具店","hill","购物",74,44,4,3,"🧸","shop","橱窗里积木城堡，铭阳路过就走不动道。","npc_toykeeper",
+  {wall:"#d8b878",roof:"#c47a2e",h:150,roofType:"pitch",awning:true,sign:"#8c5520"},
+  [["挑一件小玩具","shop",15,{coins:-45,mood:12,closeness:2,items_add:["toy_car"]}],
+   ["试玩新积木","play",40,{mood:10,skill:{craft:8,math:4}}],
+   ["帮整理货架","help",45,{stamina:-8,coins:25,mood:4}]]],
+ ["stationery","文具店","hill","购物",86,44,4,3,"✏","book","铅笔橡皮笔记本，开学前这里最挤。","npc_stationery",
+  {wall:"#b8c8d8",roof:"#4a6a8c",h:145,roofType:"flat",awning:true,sign:"#2f455e"},
+  [["买新文具","shop",15,{coins:-32,mood:7,items_add:["notebook"]}],
+   ["挑一本练习册","book",20,{coins:-24,skill:{math:6},mood:4}],
+   ["帮分拣新到的笔","help",45,{stamina:-7,coins:22,mood:3}]]],
+ ["lookout","观景台","hill","休闲",74,64,5,3,"🔭","tree","站在台上能看见整个小镇和弯弯的河。","npc_ranger",
+  {wall:"#b8b0a0",roof:"#7a7264",h:110,roofType:"pavilion",sign:"#4f4a3f"},
+  [["望远镜看小镇","play",30,{mood:11,closeness:2}],
+   ["认星星认方向","book",45,{mood:8,skill:{math:6,social:5}}],
+   ["帮清理观景台","help",40,{stamina:-9,coins:20,mood:5}]]],
+ ["teahouse","茶馆","hill","休闲",86,64,5,3,"🍵","rest","竹椅木桌，老人下棋，茶香慢慢飘。","npc_teaman",
+  {wall:"#c8b898",roof:"#6a5a3a",h:150,roofType:"pitch",sign:"#453a24"},
+  [["喝茶听故事","rest",60,{coins:-18,mood:10,stamina:8,skill:{chinese:6,social:6}}],
+   ["学下象棋","play",60,{stamina:-5,mood:8,skill:{math:10,social:6}}],
+   ["帮添茶水","help",40,{stamina:-7,coins:22,mood:5}]]]
 ];
-const DECO_BUILDINGS=[
- {col:1,row:6,w:4,d:3,style:"deco1"},{col:34,row:7,w:5,d:4,style:"deco2"},
- {col:40,row:12,w:4,d:3,style:"deco3"},{col:0,row:26,w:4,d:3,style:"deco2"},
- {col:39,row:29,w:5,d:3,style:"deco1"},{col:12,row:32,w:5,d:3,style:"deco3"},
- {col:27,row:32,w:4,d:3,style:"deco2"},{col:6,row:1,w:5,d:3,style:"deco3"},
- {col:24,row:1,w:5,d:3,style:"deco1"},{col:38,row:2,w:4,d:3,style:"deco2"}
-];
-function buildMapData(){
-  const g=MAP.layers.ground=new Array(MAP_W*MAP_H).fill(0);
-  const wk=MAP.layers.walkable=new Array(MAP_W*MAP_H).fill(1);
-  const set=(c,r,v)=>{if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)g[r*MAP_W+c]=v};
-  for(let r=0;r<MAP_H;r++)for(let c=0;c<MAP_W;c++){
-    if(r>=15&&r<=17)set(c,r,1);
-    else if(r===14||r===18)set(c,r,2);
-    else if(r===13||r===19)set(c,r,3);
-  }
-  for(let r=4;r<=31;r++){set(22,r,r>=15&&r<=17?1:2);set(23,r,r>=15&&r<=17?1:2)}
-  for(let r=8;r<12;r++)for(let c=24;c<29;c++)set(c,r,3);
-  set(27,9,6);set(28,9,6);set(27,10,6);
-  for(let r=21;r<25;r++)for(let c=29;c<35;c++)set(c,r,4);
-  [[5,13],[13,13],[31,13],[6,19],[16,19],[36,19],[12,6],[33,6]].forEach(([c,r])=>set(c,r,5));
-  const block=(c0,r0,w,d)=>{for(let r=r0;r<r0+d;r++)for(let c=c0;c<c0+w;c++)if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)wk[r*MAP_W+c]=0};
-  LOCATIONS.forEach(L=>{if(L.id!=="park"&&L.id!=="ball")block(L.col,L.row,L.w,L.d)});
-  DECO_BUILDINGS.forEach(b=>block(b.col,b.row,b.w,b.d));
-  block(27,9,2,2);
-  const objs=MAP.layers.objects=[];
-  [[5,12],[13,12],[22,12],[31,12],[37,13],[5,20],[16,20],[27,20],[37,20],[25,9],[24,11],[8,27],[20,27],[34,28],[40,18],[4,16]]
-    .forEach(([c,r],i)=>objs.push({type:"tree",col:c+.5,row:r+.5,v:i%3,block:true}));
-  for(let c=6;c<=40;c+=6){objs.push({type:"lamp",col:c+.5,row:14.5});objs.push({type:"lamp",col:c+3.5,row:18.5})}
-  [[12,13.5],[30,13.5],[14,19.5],[33,19.5]].forEach(([c,r])=>objs.push({type:"bench",col:c,row:r}));
-  [[18,19.4],[26,13.6]].forEach(([c,r])=>objs.push({type:"bike",col:c,row:r}));
-  objs.forEach(o=>{if(o.block){const c=Math.floor(o.col),r=Math.floor(o.row);if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)wk[r*MAP_W+c]=0}});
-  MAP.layers.triggers=LOCATIONS.map(L=>({id:L.id,col:L.door.col,row:L.door.row,r:1.6}));
-  console.assert(g.length===MAP_W*MAP_H&&wk.length===MAP_W*MAP_H,"map layer size");
-}
-buildMapData();
-const walkableAt=(c,r)=>c>=BOUNDS.c0&&c<=BOUNDS.c1&&r>=BOUNDS.r0&&r<=BOUNDS.r1&&MAP.layers.walkable[Math.floor(r)*MAP_W+Math.floor(c)]===1;
+const OPEN_LOCS=new Set(["park","ball","playground","farm","orchard","lookout"]);
+const LOCATIONS=LOC_DEFS.map(a=>{
+  const [id,name,district,cat,col,row,w,d,glyph,icon,intro,npc,style,acts]=a;
+  return {id,name,district,cat,col,row,w,d,glyph,icon,intro,npc,style,acts,
+    open:OPEN_LOCS.has(id),
+    door:{col:col+w/2,row:row+d+0.7}};
+});
+const LOC_BY_ID=Object.fromEntries(LOCATIONS.map(l=>[l.id,l]));
 
-/* 内容数据（life-sim-content-system schema，统一 effects 结算） */
-const ACTIONS={
- home_eat:{id:"home_eat",loc:"home",name:"回家吃饭",icon:"food",who:["dad","son"],effects:{time_min:30,stamina:35,mood:4}},
- home_rest:{id:"home_rest",loc:"home",name:"沙发上歇一会儿",icon:"rest",who:["dad","son"],effects:{time_min:30,stamina:20,mood:3}},
- school_class:{id:"school_class",loc:"school",name:"上课答题",icon:"book",who:["son"],effects:{time_min:120,stamina:-10,mood:5,coins:15},quiz_bonus:{coins:15}},
- school_help:{id:"school_help",loc:"school",name:"帮老师整理图书角",icon:"help",who:["dad","son"],effects:{time_min:60,stamina:-8,mood:6,coins:20}},
- park_play:{id:"park_play",loc:"park",name:"荡秋千放风筝",icon:"play",who:["dad","son"],effects:{time_min:60,stamina:-8,mood:12,closeness:2}},
- park_clean:{id:"park_clean",loc:"park",name:"帮忙捡落叶",icon:"help",who:["dad","son"],effects:{time_min:60,stamina:-10,coins:25,mood:4}},
- shop_work:{id:"shop_work",loc:"shop",name:"帮阿姨搬货",icon:"work",who:["dad"],effects:{time_min:120,stamina:-20,coins:80,mood:-2,goal_progress:{earn_coins:80}}},
- shop_buy:{id:"shop_buy",loc:"shop",name:"买露营用品",icon:"shop",who:["dad","son"],effects:{time_min:10,coins:-80,mood:6,items_add:["camping_kit"]}},
- shop_snack:{id:"shop_snack",loc:"shop",name:"买个热面包",icon:"food",who:["dad","son"],effects:{time_min:10,coins:-8,stamina:15,mood:5}},
- lib_read:{id:"lib_read",loc:"library",name:"看一本故事书",icon:"book",who:["dad","son"],effects:{time_min:60,stamina:-5,mood:10}},
- lib_sort:{id:"lib_sort",loc:"library",name:"帮爷爷上架旧书",icon:"help",who:["dad","son"],effects:{time_min:60,stamina:-8,coins:20,mood:5}},
- ball_play:{id:"ball_play",loc:"ball",name:"投篮练习",icon:"ball",who:["dad","son"],effects:{time_min:60,stamina:-15,mood:10,closeness:2}}
+/* ---------- 物品 / 商店注册表 ---------- */
+const ITEMS={
+ camping_kit:{id:"camping_kit",name:"露营用品",icon:"⛺",price:80,desc:"帐篷+野餐垫，周末露营就靠它",use:{mood:10,closeness:3}},
+ bread:{id:"bread",name:"热面包",icon:"🍞",price:8,desc:"刚出炉，香喷喷",use:{satiety:24,stamina:8,mood:4}},
+ snack_box:{id:"snack_box",name:"零食盒",icon:"🍪",price:35,desc:"饼干果冻一大盒",use:{satiety:18,mood:9}},
+ vegetable:{id:"vegetable",name:"新鲜蔬菜",icon:"🥬",price:28,desc:"回家做一桌好菜",use:{satiety:16,health:6,closeness:2}},
+ egg:{id:"egg",name:"土鸡蛋",icon:"🥚",price:16,desc:"农场现捡的",use:{satiety:14,health:5}},
+ apple:{id:"apple",name:"红苹果",icon:"🍎",price:10,desc:"果园现摘，脆甜",use:{satiety:12,health:4,mood:3}},
+ fish:{id:"fish",name:"小鲫鱼",icon:"🐟",price:30,desc:"河边钓的，回家炖汤",use:{satiety:20,health:6,closeness:2}},
+ vitamin:{id:"vitamin",name:"维生素",icon:"💊",price:18,desc:"每天一粒，身体棒棒",use:{health:14}},
+ sunflower:{id:"sunflower",name:"向日葵",icon:"🌻",price:30,desc:"朝着太阳的花",use:{mood:10,closeness:2}},
+ birthday_cake:{id:"birthday_cake",name:"生日蛋糕",icon:"🎂",price:88,desc:"奶油裱花，插蜡烛许愿",use:{satiety:22,mood:14,closeness:5}},
+ toy_car:{id:"toy_car",name:"玩具小车",icon:"🚗",price:45,desc:"回力小车，跑得飞快",use:{mood:11,closeness:2}},
+ notebook:{id:"notebook",name:"新笔记本",icon:"📓",price:32,desc:"封面是星空",use:{mood:6,skill:{chinese:6}}},
+ kite:{id:"kite",name:"风筝",icon:"🪁",price:40,desc:"公园里放，飞得高高",use:{mood:11,skill:{sport:5}}},
+ ball_item:{id:"ball_item",name:"小篮球",icon:"🏀",price:55,desc:"自己的球，随时练",use:{mood:9,skill:{sport:8}}},
+ story_book:{id:"story_book",name:"故事书",icon:"📖",price:38,desc:"睡前读一篇",use:{mood:8,skill:{chinese:8}}},
+ juice:{id:"juice",name:"鲜榨果汁",icon:"🧃",price:12,desc:"酸酸甜甜",use:{satiety:12,mood:5}},
+ seeds:{id:"seeds",name:"花种子",icon:"🌱",price:15,desc:"种在院子里等开花",use:{mood:7,skill:{craft:5}}},
+ first_aid:{id:"first_aid",name:"小药箱",icon:"🧰",price:60,desc:"创可贴碘伏齐全",use:{health:18}}
 };
-const NPCS={
- npc_granny:{id:"npc_granny",name:"邻居奶奶",shirt:"#c98aa0",hair:"#e8e2d4",home:"home"},
- npc_teacher:{id:"npc_teacher",name:"李老师",shirt:"#5b93a8",hair:"#3a2c22",home:"school"},
- npc_dog:{id:"npc_dog",name:"遛狗爷爷",shirt:"#93a85b",hair:"#d8d2c4",home:"park"},
- npc_aunt:{id:"npc_aunt",name:"面包店阿姨",shirt:"#d98f4e",hair:"#4a3220",home:"shop"},
- npc_grandpa:{id:"npc_grandpa",name:"图书馆爷爷",shirt:"#71829f",hair:"#e2ded2",home:"library"},
- npc_friend:{id:"npc_friend",name:"阿哲",shirt:"#cf554c",hair:"#2c2118",home:"ball"}
+const SHOPS={ // 商店货架：加商品只加行
+ shop:["camping_kit","bread","snack_box","juice"],
+ supermarket:["vegetable","egg","apple","snack_box","juice","first_aid"],
+ bookstore:["story_book","notebook"],
+ toy:["toy_car","kite","ball_item"],
+ stationery:["notebook","story_book"],
+ flower:["sunflower","seeds"],
+ cake:["birthday_cake"],
+ market:["vegetable","apple","egg","fish"]
 };
+
+/* ---------- 技能注册表 ---------- */
+const SKILLS={
+ chinese:{id:"chinese",name:"语文",icon:"📖",color:"#c45a4a"},
+ math:{id:"math",name:"数学",icon:"🔢",color:"#2E7A8C"},
+ english:{id:"english",name:"英语",icon:"🔤",color:"#7a5a9c"},
+ sport:{id:"sport",name:"运动",icon:"🏃",color:"#5E8F4E"},
+ craft:{id:"craft",name:"手工",icon:"✂",color:"#C47A2E"},
+ social:{id:"social",name:"社交",icon:"💬",color:"#3E8C6B"}
+};
+const skillNeed=lv=>80+lv*60; // 升下一级所需经验
+
+/* ---------- 任务链注册表（周目标） ---------- */
+const QUESTS=[
+ {id:"q_camp",name:"攒钱买露营用品",desc:"本周赚到300金币，去商店买齐露营用品，周末去河边露营！",
+  check:s=>s.shared.stats.earn>=300&&(s.shared.bag.camping_kit||0)>0,
+  progress:s=>`已赚 ${Math.min(300,s.shared.stats.earn)}/300 · 露营用品 ${(s.shared.bag.camping_kit||0)>0?"已买 ✓":"未买"}`},
+ {id:"q_play",name:"游乐场一日游",desc:"去游乐场玩2次，再去电影院看一场电影。",
+  check:s=>(s.shared.stats.visits.playground||0)>=2&&(s.shared.stats.visits.cinema||0)>=1,
+  progress:s=>`游乐场 ${Math.min(2,s.shared.stats.visits.playground||0)}/2 · 电影院 ${Math.min(1,s.shared.stats.visits.cinema||0)}/1`},
+ {id:"q_learn",name:"小小学习家",desc:"任意技能升到2级，再认识5位新朋友（好感≥1）。",
+  check:s=>Object.values(s.shared.skills).some(k=>k.lv>=2)&&Object.values(s.shared.favor).filter(v=>v>=1).length>=5,
+  progress:s=>`最高技能 ${Math.max(...Object.values(s.shared.skills).map(k=>k.lv))}级 · 好朋友 ${Object.values(s.shared.favor).filter(v=>v>=1).length}/5`},
+ {id:"q_world",name:"走遍大世界",desc:"三个区域各去过4个地点，亲密度达到60。",
+  check:s=>["town","river","hill"].every(d=>LOCATIONS.filter(l=>l.district===d&&(s.shared.stats.visits[l.id]||0)>0).length>=4)&&s.shared.closeness>=60,
+  progress:s=>["town","river","hill"].map(d=>DISTRICTS[d].name+" "+LOCATIONS.filter(l=>l.district===d&&(s.shared.stats.visits[l.id]||0)>0).length+"/4").join(" · ")+` · 亲密度 ${s.shared.closeness}/60`}
+];
+
+/* ---------- NPC 注册表 ---------- */
+const NPC_DEFS=[
+ ["npc_granny","邻居奶奶","#c98aa0","#e8e2d4","home",1,"来啦？桂花开了，香得很。","铭阳又长高啦，慢点跑。","累了就回家吃饭，体力最要紧。"],
+ ["npc_teacher","李老师","#5b93a8","#3a2c22","school",1,"今天的课很有意思哦。","九九乘法表背熟了，打球都更准。","上课答对题，老师有小奖励。"],
+ ["npc_grandpa","图书馆爷爷","#71829f","#e2ded2","library",0,"嘘——小声点，书在睡觉。","这本故事书，铭阳肯定喜欢。","看书涨心情，帮忙上架还能赚零花。"],
+ ["npc_clerk","超市小哥","#3E8C6B","#2c2118","supermarket",0,"推车在这边，慢慢逛。","今天青菜特别新鲜。","摆货架的活儿周末最多。"],
+ ["npc_aunt","面包店阿姨","#d98f4e","#4a3220","shop",1,"来啦，今天的面包刚出炉。","你上次帮的忙，我都记着呢。","搬货的活儿上午最多，工钱也实在。"],
+ ["npc_bookseller","书店老板","#5a6a8c","#3a2c22","bookstore",0,"新书到了，在靠窗那排。","读书会周六下午，别迟到。","贴价签看着简单，要贴得整齐。"],
+ ["npc_doctor","王医生","#d8dcd2","#2c2118","hospital",1,"来，坐下慢慢说。","多喝水多运动，少生病。","体检一年一次，别偷懒。"],
+ ["npc_farmer_wang","菜摊王叔","#7A9A3E","#241a12","market",0,"青菜刚摘的，带水珠呢！","我这菜都是山坡农场送的。","清晨来挑，菜最新鲜。"],
+ ["npc_barber","理发师小刘","#8c6ab8","#1d1610","barber",0,"坐，转椅给你调高点。","新发型保准精神。","周末人多，工作日来不用等。"],
+ ["npc_postman","邮递员老周","#2F6B4A","#3a2c22","post",0,"今天包裹不少啊。","明信片寄给谁呀？","分信要按街道排，细心点。"],
+ ["npc_driver","公交司机赵师傅","#3a5a6a","#241a12","station",0,"上车请坐稳扶好。","这条线绕小镇一圈。","认站牌也是门学问。"],
+ ["npc_fireman","消防员陈队长","#B33A32","#1d1610","fire",0,"参观可以，不能乱碰设备。","绳结打得好，关键时刻管用。","洗车也是训练的一部分。"],
+ ["npc_dog","遛狗爷爷","#93a85b","#d8d2c4","park",0,"我家小狗就爱这片草坪。","傍晚的公园最舒服。","秋千那边风大，放风筝正好。"],
+ ["npc_clown","小丑哥哥","#c45a7a","#4a2a1a","playground",0,"欢迎来到游乐场！","旋转木马转起来最开心。","检票要笑着，孩子们喜欢。"],
+ ["npc_friend","阿哲","#cf554c","#2c2118","ball",0,"来投篮！我刚进了三个。","周末去露营吗？带上我！","攒够钱去商店买露营用品，别忘了。"],
+ ["npc_usher","影院姐姐","#7a5a9c","#2c2118","cinema",1,"新片今天首映哦。","爆米花要甜的还是咸的？","贴海报要对齐边角。"],
+ ["npc_coach","游泳教练","#2E7A8C","#1d1610","pool",0,"下水前先热身！","蛙泳腿要蹬出弧线。","游完记得吃点东西补充。"],
+ ["npc_fisherman","渔夫老李","#6a7a5a","#d8d2c4","dock",0,"今天河水清，鱼好钓。","晚霞落水面，最好看。","收网要慢，别惊了鱼。"],
+ ["npc_baker","蛋糕师小美","#e0a8b8","#4a3220","cake",1,"奶油刚打好，尝尝？","裱花手要稳，心要静。","生日蛋糕提前一天订最好。"],
+ ["npc_florist","花店姐姐","#7ab86a","#3a2c22","flower",1,"向日葵今天开得正好。","花也要天天喝水哦。","插花讲究高低错落。"],
+ ["npc_farmer_li","农场李伯","#a87a3a","#e2ded2","farm",0,"山坡的菜，甜！","鸡鸭都是散养的。","浇菜要浇根，别浇叶。"],
+ ["npc_orchard","果园张婶","#c45a3a","#4a3220","orchard",1,"苹果红了，摘一个尝尝。","修枝是为了来年结更多。","树下乘凉最舒服。"],
+ ["npc_carpenter","木匠师傅","#8c6238","#2c2118","workshop",0,"木头有自己的脾气。","小木凳做稳了能用十年。","打磨要顺着木纹。"],
+ ["npc_art_teacher","美术老师","#b86a9c","#241a12","interest",1,"今天画我们的小镇。","机器人课也要动脑筋。","书法一笔一画慢慢来。"],
+ ["npc_toykeeper","玩具店老板","#d8a83a","#3a2c22","toy",0,"新积木到了，快来看。","玩具要玩也要收好。","整理货架按大小排。"],
+ ["npc_stationery","文具店阿姨","#5a8ab8","#4a3220","stationery",1,"开学文具都备齐啦。","练习册每天做一页就好。","新笔要试写顺不顺。"],
+ ["npc_ranger","护林员","#5a7a4a","#2c2118","lookout",0,"站高点，整个小镇都在脚下。","北边是山，南边是河。","观景台保持干净，人人有责。"],
+ ["npc_teaman","茶馆老先生","#8a7a5a","#e8e2d4","teahouse",0,"来，喝杯茶，听我讲古。","象棋如人生，落子无悔。","添茶七分满，礼数。"]
+];
+const NPCS={},LINES={};
+NPC_DEFS.forEach(([id,name,shirt,hair,home,female,greet,chat,tip])=>{
+  NPCS[id]={id,name,shirt,hair,home,female:!!female};
+  LINES[id]={greet,chat,tip};
+});
 /* 对话图（gamedev-dialogue-systems：节点/选择/成本在选择上/图校验） */
-const LINES={
- npc_granny:{greet:"来啦？桂花开了，香得很。",chat:"铭阳又长高啦，慢点跑。",tip:"累了就回家吃饭，体力最要紧。"},
- npc_teacher:{greet:"今天的课很有意思哦。",chat:"九九乘法表背熟了，打球都更准。",tip:"上课答对题，老师有小奖励。"},
- npc_dog:{greet:"我家小狗就爱这片草坪。",chat:"傍晚的公园最舒服。",tip:"秋千那边风大，放风筝正好。"},
- npc_aunt:{greet:"来啦，今天的面包刚出炉。",chat:"你上次帮的忙，我都记着呢。",tip:"搬货的活儿上午最多，工钱也实在。"},
- npc_grandpa:{greet:"嘘——小声点，书在睡觉。",chat:"这本故事书，铭阳肯定喜欢。",tip:"看书涨心情，帮忙上架还能赚零花。"},
- npc_friend:{greet:"来投篮！我刚进了三个。",chat:"周末去露营吗？带上我！",tip:"攒够钱去商店买露营用品，别忘了。"}
-};
 const DIALOGUES={};
 Object.values(NPCS).forEach(n=>{
   DIALOGUES[n.id]={start:"greet",vars:{favor:0},nodes:{
@@ -317,23 +564,211 @@ function validateDialogue(g){
 }
 Object.values(DIALOGUES).forEach(g=>{const p=validateDialogue(g);if(p.length)console.warn("dialogue",p)});
 
-/* 状态三层：角色 / 共享 / 设备（life-sim-content-system） */
-const freshState=()=>({
- version:1,day:1,minutes:7*60,active:"dad",
- chars:{dad:{col:9,row:14.2,stamina:100,mood:70,dir:"down",frame:0,moving:false},
-        son:{col:10.2,row:14.2,stamina:100,mood:75,dir:"down",frame:0,moving:false}},
- shared:{coins:50,closeness:10,earn:0,items:[],favor:{},flags:{}},
- npcs:Object.values(NPCS).map((n,i)=>({id:n.id,col:14+i*4,row:i%2?19.6:13.6,dir:"down",frame:0,state:"idle",timer:1+i,path:[],bubble:0}))
+/* ---------- 行动注册表（由地点 acts 行 + 商店货架生成） ---------- */
+const ACTIONS={};
+LOCATIONS.forEach(L=>{
+  L.acts.forEach((a,i)=>{
+    const [name,icon,mins,eff,opt]=a;
+    const id=L.id+"_a"+i;
+    ACTIONS[id]={id,loc:L.id,name,icon,who:(opt&&opt.who)||["dad","son"],
+      quiz:opt&&opt.quiz,effects:{time_min:mins,...eff}};
+  });
+  (SHOPS[L.id]||[]).forEach(itemId=>{
+    const it=ITEMS[itemId],id=L.id+"_buy_"+itemId;
+    ACTIONS[id]={id,loc:L.id,name:"买"+it.name+" "+it.icon,icon:"shop",who:["dad","son"],
+      buy:itemId,effects:{time_min:5,coins:-it.price,items_add:[itemId]}};
+  });
 });
+
+/* ---------- 随机街头事件注册表（20+，2选1结算） ---------- */
+const EVENTS=[
+ ["捡到硬币","路边亮闪闪的，是一枚金币！",[["捡起来",{coins:10,mood:3}],["交给失主",{mood:6,closeness:1,skill:{social:5}}]]],
+ ["扶老奶奶过马路","老奶奶拎着菜站在路口。",[["扶她过去",{mood:7,closeness:2,skill:{social:6}}],["帮她拎菜",{stamina:-5,mood:6,coins:5}]]],
+ ["小猫卡在树上","喵喵叫，小猫下不来了。",[["爬上去抱下来",{stamina:-8,mood:9,closeness:2}],["喊消防员帮忙",{mood:6,skill:{social:5}}]]],
+ ["风筝挂树梢","一个小朋友的风筝挂住了。",[["帮他取下来",{stamina:-6,mood:8}],["教他放风筝",{mood:7,skill:{sport:5},closeness:1}]]],
+ ["气球飞走了","卖气球的阿姨气球飘走一个。",[["跑去追",{stamina:-9,mood:7,coins:8}],["安慰阿姨",{mood:5,skill:{social:5}}]]],
+ ["地上有钱包","钱包里有证件和钱。",[["送到邮局招领",{mood:8,closeness:2}],["原地等失主",{mood:6,coins:15}]]],
+ ["小狗迷路了","小狗脖子上有牌子，找不到家。",[["按牌子送回去",{stamina:-7,mood:9,coins:10}],["陪它等主人",{mood:7,closeness:1}]]],
+ ["冰棍车来了","叮铃铃，冰棍车停在路边。",[["买两根冰棍",{coins:-6,satiety:10,mood:8,closeness:2}],["忍住不买",{mood:2,coins:0}]]],
+ ["街头画家","画家在画小镇的街景。",[["请他画父子俩",{coins:-25,mood:11,closeness:3}],["站着看他画",{mood:6,skill:{craft:5}}]]],
+ ["下起小雨","雨点噼里啪啦落下来。",[["屋檐下躲雨",{mood:4,closeness:2}],["雨里跑回家",{stamina:-8,mood:7,health:-3}]]],
+ ["彩虹出来了","雨后天边挂起彩虹！",[["拍照留念",{mood:10,closeness:2}],["数一数有几色",{mood:7,skill:{chinese:4}}]]],
+ ["邻居搬花盆","大花盆太重，邻居搬不动。",[["一起抬",{stamina:-10,mood:6,coins:12}],["找小推车来",{mood:5,skill:{craft:5}}]]],
+ ["小朋友摔倒了","膝盖擦破皮，哇哇哭。",[["扶起来贴创可贴",{mood:8,skill:{social:6}}],["送他回家",{stamina:-6,mood:7,closeness:1}]]],
+ ["卖糖葫芦的","红果子裹着糖，亮晶晶。",[["买一串分着吃",{coins:-8,satiety:10,mood:9,closeness:2}],["看看就走",{mood:2}]]],
+ ["广场有人下棋","老大爷们围着棋盘。",[["看一盘",{mood:6,skill:{math:5}}],["请教一招",{mood:7,skill:{social:6}}]]],
+ ["树上掉果子","熟透的果子掉在脚边。",[["捡起来擦擦吃",{satiety:10,mood:5}],["留给小鸟",{mood:6}]]],
+ ["公交车抛锚","司机在车下检查。",[["帮忙推车",{stamina:-14,mood:6,coins:20}],["给乘客指路",{mood:6,skill:{social:7}}]]],
+ ["河边漂来小船","纸船顺流漂下来，上面有字。",[["捞起来看",{mood:8,skill:{chinese:5}}],["放它继续漂",{mood:6,closeness:1}]]],
+ ["萤火虫之夜","草丛里一闪一闪。",[["轻轻抓一只看",{mood:10,closeness:3}],["数一数有多少",{mood:7,skill:{math:5}}]]],
+ ["风吹落帽子","一位叔叔的帽子飞到路中间。",[["跑去捡回来",{stamina:-6,mood:7,coins:5}],["喊他注意车",{mood:5,skill:{social:5}}]]],
+ ["小摊招揽生意","新开的小摊，试吃免费。",[["尝一尝",{satiety:8,mood:6}],["帮忙吆喝",{mood:7,coins:10,skill:{social:6}}]]],
+ ["星星特别亮","今晚星星密密麻麻。",[["认北斗七星",{mood:9,skill:{math:5},closeness:2}],["许个愿",{mood:8,closeness:2}]]]
+].map((e,i)=>({id:"ev"+i,title:e[0],text:e[1],
+  choices:e[2].map(c=>({text:c[0],effects:c[1]}))}));
+
+/* ---------- 成就注册表（相册/证书框架） ---------- */
+const ACHIEVEMENTS=[
+ {id:"a_first",name:"初来小镇",icon:"🌱",desc:"第一次出门逛逛",check:s=>s.shared.stats.actions>=1},
+ {id:"a_earn300",name:"小小理财家",icon:"🪙",desc:"累计赚到300金币",check:s=>s.shared.stats.earn>=300},
+ {id:"a_friend5",name:"人缘真好",icon:"💬",desc:"5位NPC好感≥1",check:s=>Object.values(s.shared.favor).filter(v=>v>=1).length>=5},
+ {id:"a_skill2",name:"崭露头角",icon:"⭐",desc:"任意技能2级",check:s=>Object.values(s.shared.skills).some(k=>k.lv>=2)},
+ {id:"a_world",name:"大世界旅行家",icon:"🗺",desc:"去过15个地点",check:s=>Object.keys(s.shared.stats.visits).length>=15},
+ {id:"a_close60",name:"父子同心",icon:"❤",desc:"亲密度达到60",check:s=>s.shared.closeness>=60},
+ {id:"a_week",name:"住满一周",icon:"📅",desc:"在小镇生活7天",check:s=>s.day>=7}
+];
+
+/* ---------- 地图数据（tilemap-data-format：分层 ground/objects/walkable/triggers） ----------
+   地面类型：0草地 1马路 2人行道 3广场砖 4球场 5花圃 6河水 7桥面 8台阶 9山坡草 10沙滩 11农田 12果园草 */
+const MAP={version:2,w:MAP_W,h:MAP_H,layers:{ground:[],objects:[],walkable:[],triggers:[]}};
+const ROADS_H=[19,39,59], ROADS_V=[21,35,51,69,83]; // 路中心行/列（3格宽）
+const RIVER={c0:56,c1:59};
+const DECO_BUILDINGS=[];
+function buildMapData(){
+  const g=MAP.layers.ground=new Array(MAP_W*MAP_H).fill(0);
+  const wk=MAP.layers.walkable=new Array(MAP_W*MAP_H).fill(1);
+  const set=(c,r,v)=>{if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)g[r*MAP_W+c]=v};
+  const get=(c,r)=>(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)?g[r*MAP_W+c]:0;
+  // 山坡区草色 + 梯田带
+  for(let r=0;r<MAP_H;r++)for(let c=71;c<MAP_W;c++)set(c,r,(r%9<2)?9:0);
+  // 河道 + 沙滩
+  for(let r=0;r<MAP_H;r++){for(let c=RIVER.c0;c<=RIVER.c1;c++){set(c,r,6);wk[r*MAP_W+c]=0}
+    set(RIVER.c0-1,r,10);set(RIVER.c1+1,r,10)}
+  // 街道网格：横路+竖路，人行道贴边
+  ROADS_H.forEach(rc=>{for(let r=rc-1;r<=rc+1;r++)for(let c=0;c<MAP_W;c++){
+    if(get(c,r)===6){set(c,r,7);wk[r*MAP_W+c]=1} // 桥
+    else set(c,r,1)}
+    for(let c=0;c<MAP_W;c++){if(get(c,rc-2)!==6)set(c,rc-2,2);if(get(c,rc+2)!==6)set(c,rc+2,2)}});
+  ROADS_V.forEach(cc=>{for(let c=cc-1;c<=cc+1;c++)for(let r=0;r<MAP_H;r++){
+    if(get(c,r)===6)continue; set(c,r,cc===83?8:1)} // 山坡竖路=台阶路
+    for(let r=0;r<MAP_H;r++){if(get(cc-2,r)!==6&&get(cc-2,r)!==1)set(cc-2,r,2);
+      if(get(cc+2,r)!==6&&get(cc+2,r)!==1)set(cc+2,r,2)}});
+  // 广场（小镇中心）+ 喷泉
+  for(let r=29;r<=36;r++)for(let c=23;c<=33;c++)set(c,r,3);
+  // 地点地面
+  const fillLoc=(id,v)=>{const L=LOC_BY_ID[id];
+    for(let r=L.row;r<L.row+L.d;r++)for(let c=L.col;c<L.col+L.w;c++)set(c,r,v)};
+  fillLoc("ball",4);fillLoc("park",5);fillLoc("playground",3);fillLoc("farm",11);
+  fillLoc("orchard",12);fillLoc("lookout",3);fillLoc("dock",10);
+  // 花圃点缀
+  [[5,13],[12,13],[24,13],[38,13],[5,33],[38,33],[43,33],[66,33],[73,33],[94,13],[73,53],[94,53]]
+    .forEach(([c,r])=>set(c,r,5));
+  const block=(c0,r0,w,d)=>{for(let r=r0;r<r0+d;r++)for(let c=c0;c<c0+w;c++)
+    if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)wk[r*MAP_W+c]=0};
+  LOCATIONS.forEach(L=>{if(!L.open)block(L.col,L.row,L.w,L.d)});
+  // 边界外装饰建筑（实景延续，无边界圈）
+  DECO_BUILDINGS.length=0;
+  const decoStyles=["deco1","deco2","deco3"];
+  let di=0;
+  for(let c=2;c<96;c+=9){DECO_BUILDINGS.push({col:c,row:0,w:5,d:3,style:decoStyles[di++%3]});
+    DECO_BUILDINGS.push({col:c+4,row:72,w:5,d:3,style:decoStyles[di++%3]})}
+  for(let r=8;r<68;r+=11){DECO_BUILDINGS.push({col:0,row:r,w:3,d:4,style:decoStyles[di++%3]});
+    DECO_BUILDINGS.push({col:97,row:r+5,w:3,d:4,style:decoStyles[di++%3]})}
+  DECO_BUILDINGS.forEach(b=>block(b.col,b.row,b.w,b.d));
+  // 道具散布（确定性伪随机，避开道路/建筑/河）
+  const objs=MAP.layers.objects=[];
+  let seed=20261229;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+  const free=(c,r)=>c>BOUNDS.c0&&c<BOUNDS.c1&&r>BOUNDS.r0&&r<BOUNDS.r1&&
+    wk[r*MAP_W+c]===1&&![1,6,7].includes(get(c,r))&&
+    !LOCATIONS.some(L=>c>=L.col-1&&c<L.col+L.w+1&&r>=L.row-1&&r<L.row+L.d+1);
+  for(let i=0;i<260;i++){
+    const c=4+Math.floor(rnd()*92),r=5+Math.floor(rnd()*66);
+    if(!free(c,r))continue;
+    const t=rnd();
+    if(t<.55)objs.push({type:"tree",col:c+.5,row:r+.5,v:i%3,block:true});
+    else if(t<.72)objs.push({type:"bench",col:c+.5,row:r+.5});
+    else if(t<.84)objs.push({type:"bike",col:c+.5,row:r+.5});
+    else if(t<.96)objs.push({type:"stall",col:c+.5,row:r+.5,v:i%3,block:true});
+    else objs.push({type:"busstop",col:c+.5,row:r+.5});
+  }
+  // 路灯沿街 + 公园/果园密树 + 广场喷泉
+  ROADS_H.forEach(rc=>{for(let c=6;c<96;c+=7){if(get(c,rc-2)!==6)objs.push({type:"lamp",col:c+.5,row:rc-1.6});
+    if(get(c+3,rc+2)!==6)objs.push({type:"lamp",col:c+3.5,row:rc+2.6})}});
+  const orchard=LOC_BY_ID.orchard;
+  for(let r=0;r<3;r++)for(let c=0;c<4;c++)
+    objs.push({type:"tree",col:orchard.col+.7+c*1.25,row:orchard.row+.7+r*1.25,v:(r+c)%3,block:true});
+  objs.push({type:"fountain",col:28.5,row:32.5,block:true});
+  objs.forEach(o=>{if(o.block){const c=Math.floor(o.col),r=Math.floor(o.row);
+    if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)wk[r*MAP_W+c]=0}});
+  // 门口通道清障：移除门口2.4格内阻挡道具，门口3x2格可走
+  MAP.layers.objects=objs.filter(o=>!o.block||
+    !LOCATIONS.some(L=>Math.hypot(o.col-L.door.col,o.row-L.door.row)<2.4));
+  LOCATIONS.forEach(L=>{
+    for(let r=Math.floor(L.door.row)-1;r<=Math.floor(L.door.row)+1;r++)
+    for(let c=Math.floor(L.door.col)-1;c<=Math.floor(L.door.col)+1;c++)
+      if(c>=0&&r>=0&&c<MAP_W&&r<MAP_H&&g[r*MAP_W+c]!==6)wk[r*MAP_W+c]=1;
+    // 建筑占地重新阻挡（清障不能穿墙）
+    if(!L.open)for(let r=L.row;r<L.row+L.d;r++)for(let c=L.col;c<L.col+L.w;c++)
+      wk[r*MAP_W+c]=0;
+  });
+  MAP.layers.triggers=LOCATIONS.map(L=>({id:L.id,col:L.door.col,row:L.door.row,r:1.7}));
+  console.assert(g.length===MAP_W*MAP_H&&wk.length===MAP_W*MAP_H,"map layer size");
+}
+buildMapData();
+const walkableAt=(c,r)=>c>=BOUNDS.c0&&c<=BOUNDS.c1&&r>=BOUNDS.r0&&r<=BOUNDS.r1&&
+  MAP.layers.walkable[Math.floor(r)*MAP_W+Math.floor(c)]===1;
+const districtAt=(c)=>c<41?"town":c<71?"river":"hill";
+
+/* ---------- 状态三层 + 版本迁移（gamedev-save-systems） ----------
+   chars 各自角色 / shared 共享（云同步增量合并）/ world 世界
+   device 设备本地设置（家长开关等，不同步） */
+const WEATHERS=[{id:"sunny",name:"晴",icon:"☀"},{id:"cloudy",name:"多云",icon:"⛅"},{id:"rain",name:"雨",icon:"🌧"}];
+const SEASONS=["春","夏","秋","冬"];
+function freshState(){
+  return {
+   version:2,day:1,minutes:7*60,active:"dad",
+   chars:{
+    dad:{col:8,row:12.6,stamina:100,mood:70,satiety:80,health:90,dir:"down",frame:0,moving:false},
+    son:{col:9.4,row:12.6,stamina:100,mood:75,satiety:80,health:92,dir:"down",frame:0,moving:false}},
+   shared:{coins:60,closeness:10,bag:{},favor:{},flags:{},
+    skills:Object.fromEntries(Object.keys(SKILLS).map(k=>[k,{lv:1,exp:0}])),
+    questIdx:0,achievements:[],
+    stats:{earn:0,actions:0,visits:{},todayEarn:0,todayActions:0},
+    messages:[{from:"小镇广播",text:"欢迎来到父子小镇！本周目标：攒钱买露营用品。",day:1,read:false}]},
+   world:{weather:"sunny",season:0,partnerMode:"follow",eventCd:50},
+   device:{quiz:true},
+   npcs:Object.values(NPCS).map((n,i)=>{
+     const home=LOC_BY_ID[n.home];
+     return {id:n.id,col:home.door.col+(i%3-1)*1.6,row:home.door.row+1.2,
+       dir:"down",frame:0,state:"idle",timer:1+i*.7,path:[],bubble:0};
+   })
+  };
+}
 let S=freshState();
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));if(d&&d.version===1){S=d;return true}}catch(e){}return false}
+function migrate(d){
+  if(!d)return null;
+  if(d.version===2){ // 补齐新字段（向前兼容）
+    const f=freshState();
+    d.shared={...f.shared,...d.shared};
+    d.shared.stats={...f.shared.stats,...(d.shared.stats||{})};
+    d.shared.skills={...f.shared.skills,...(d.shared.skills||{})};
+    d.world={...f.world,...(d.world||{})};
+    d.device={...f.device,...(d.device||{})};
+    ["dad","son"].forEach(id=>{d.chars[id]={...f.chars[id],...d.chars[id]}});
+    if(!d.npcs||d.npcs.length!==Object.keys(NPCS).length)d.npcs=f.npcs;
+    return d;
+  }
+  if(d.version===1){ // 引擎小样存档迁移：保留天数/金币/亲密度
+    const f=freshState();
+    f.day=d.day||1;f.shared.coins=(d.shared&&d.shared.coins)??60;
+    f.shared.closeness=(d.shared&&d.shared.closeness)??10;
+    f.shared.stats.earn=(d.shared&&d.shared.earn)||0;
+    if(d.shared&&d.shared.items&&d.shared.items.includes("camping_kit"))f.shared.bag.camping_kit=1;
+    return f;
+  }
+  return null;
+}
+function load(){
+  try{
+    let d=JSON.parse(localStorage.getItem(SAVE_KEY));
+    if(!d)d=JSON.parse(localStorage.getItem(OLD_SAVE_KEY));
+    const m=migrate(d);
+    if(m){S=m;return true}
+  }catch(e){}
+  return false;
+}
 
-/* ============================================================
-   精灵生成 + 图集打包（isometric-building/character-sprites +
-   spritesheet-atlas-packing：先定占地/锚点，padding 2px，JSON 帧表）
-   全部程序化分层绘制，风格表统一：左上暖光、色板锁定、脚底锚点
-   ============================================================ */
 function mkCanvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
 function poly(ctx,pts,fill,stroke){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke()}}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,Math.round(r*f));g=Math.min(255,Math.round(g*f));b=Math.min(255,Math.round(b*f));return `rgb(${r},${g},${b})`}
@@ -348,6 +783,7 @@ const BUILDING_STYLES={
  deco2:{wall:"#9a7a62",roof:"#5f4632",h:190,roofType:"pitch"},
  deco3:{wall:"#b08a5e",roof:"#7a5238",h:260,roofType:"flat"}
 };
+LOCATIONS.forEach(L=>BUILDING_STYLES[L.id]=L.style); // 地点样式变体来自注册表
 function drawBuildingSprite(styleKey,w,d,plaque){
   let plaqueSpec=null;
   const st=BUILDING_STYLES[styleKey];
@@ -560,11 +996,49 @@ function drawPropSprite(type,v){
     x.strokeStyle="#2c3a40";x.beginPath();x.moveTo(78,30);x.lineTo(88,26);x.moveTo(40,28);x.lineTo(52,28);x.stroke();
     return {canvas:c,anchorX:55,anchorY:72};
   }
-  // car
+
+  if(type==="stall"){
+    const c=mkCanvas(130,110),x=c.getContext("2d");
+    x.fillStyle="rgba(20,40,30,.25)";x.beginPath();x.ellipse(65,100,48,11,0,0,7);x.fill();
+    x.fillStyle="#8a6238";x.fillRect(22,62,86,34);
+    x.strokeStyle="#5a4632";x.lineWidth=5;
+    x.beginPath();x.moveTo(26,96);x.lineTo(26,34);x.moveTo(104,96);x.lineTo(104,34);x.stroke();
+    const cols=[["#B33A32","#F0E6D2"],["#2E7A8C","#F0E6D2"],["#E8873a","#F3E5C3"]][v%3];
+    for(let i=0;i<6;i++){poly(x,[[14+i*17,38],[31+i*17,38],[36+i*17,58],[19+i*17,58]],cols[i%2])}
+    for(let i=0;i<5;i++){x.fillStyle=["#e86a4a","#7ab86a","#F2C66D"][i%3];
+      x.beginPath();x.arc(36+i*15,66,8,0,7);x.fill()}
+    return {canvas:c,anchorX:65,anchorY:100};
+  }
+  if(type==="busstop"){
+    const c=mkCanvas(110,150),x=c.getContext("2d");
+    x.strokeStyle="#33454c";x.lineWidth=5;x.lineCap="round";
+    x.beginPath();x.moveTo(30,146);x.lineTo(30,30);x.stroke();
+    x.fillStyle="#2E7A8C";roundRect(x,8,6,58,40,7);x.fill();
+    x.strokeStyle="#E8C98A";x.lineWidth=2.4;roundRect(x,8,6,58,40,7);x.stroke();
+    x.fillStyle="#F3E5C3";x.font="700 17px sans-serif";x.textAlign="center";
+    x.fillText("公交",37,32);
+    x.fillStyle="#8a6238";x.fillRect(44,104,58,9);x.fillRect(50,113,7,26);x.fillRect(90,113,7,26);
+    return {canvas:c,anchorX:30,anchorY:147};
+  }
+  if(type==="fountain"){
+    const c=mkCanvas(190,150),x=c.getContext("2d");
+    x.fillStyle="rgba(20,40,30,.25)";x.beginPath();x.ellipse(95,128,80,20,0,0,7);x.fill();
+    x.fillStyle="#9ab8c0";x.beginPath();x.ellipse(95,116,78,24,0,0,7);x.fill();
+    x.fillStyle="#4a8aa0";x.beginPath();x.ellipse(95,112,68,19,0,0,7);x.fill();
+    x.fillStyle="#b8ccd2";x.fillRect(87,58,16,56);
+    x.beginPath();x.ellipse(95,58,30,10,0,0,7);x.fill();
+    x.strokeStyle="rgba(190,230,245,.85)";x.lineWidth=3;x.lineCap="round";
+    for(let i=-2;i<=2;i++){x.beginPath();x.moveTo(95,34);
+      x.quadraticCurveTo(95+i*26,8,95+i*34,104);x.stroke()}
+    x.fillStyle="#d8ecf2";x.beginPath();x.arc(95,30,7,0,7);x.fill();
+    return {canvas:c,anchorX:95,anchorY:128};
+  }
+  // car（颜色变体 v）
   const c=mkCanvas(190,120),x=c.getContext("2d");
   x.fillStyle="rgba(15,30,36,.35)";x.beginPath();x.ellipse(96,102,78,16,0,0,7);x.fill();
-  poly(x,[[18,78],[62,56],[150,56],[176,78],[160,94],[36,94]],"#c4553f");
-  poly(x,[[52,58],[74,34],[126,34],[146,58]],"#d96a4e");
+  const carCols=[["#c4553f","#d96a4e"],["#2E7A8C","#3E93A8"],["#E8B84B","#F2C66D"],["#5E8F4E","#74A85E"]][(v||0)%4];
+  poly(x,[[18,78],[62,56],[150,56],[176,78],[160,94],[36,94]],carCols[0]);
+  poly(x,[[52,58],[74,34],[126,34],[146,58]],carCols[1]);
   poly(x,[[62,56],[80,40],[98,40],[98,56]],"#2E5A63");
   poly(x,[[104,56],[104,40],[122,40],[136,56]],"#2E5A63");
   x.fillStyle="#F2C66D";x.beginPath();x.ellipse(168,80,8,5,0,0,7);x.fill();
@@ -579,7 +1053,7 @@ const PLAQUE_OFFSETS={};
 function buildAtlas(){
   const sprites={};
   LOCATIONS.forEach(L=>{
-    const spr=drawBuildingSprite(L.style,L.w,L.d,L.name);
+    const spr=drawBuildingSprite(L.id,L.w,L.d,L.name);
     sprites["bld_"+L.id]=spr;
     if(spr.plaqueSpec){ // 牌匾独立精灵：建筑淡出时牌匾保持>=60%可读
       const ps=spr.plaqueSpec,pc=mkCanvas(ps.text.length*30+76,76);
@@ -588,22 +1062,25 @@ function buildAtlas(){
       PLAQUE_OFFSETS[L.id]={dx:ps.dx,dy:ps.dy};
     }
   });
-  DECO_BUILDINGS.forEach((b,i)=>sprites["deco_"+i]=drawBuildingSprite(b.style,b.w,b.d,null));
+  [0,1,2].forEach(i=>sprites["deco_"+i]=drawBuildingSprite(["deco1","deco2","deco3"][i],5,3,null));
   [0,1,2].forEach(v=>sprites["tree_"+v]=drawPropSprite("tree",v));
   sprites.lamp=drawPropSprite("lamp");sprites.bench=drawPropSprite("bench");
-  sprites.bike=drawPropSprite("bike");sprites.car=drawPropSprite("car");
+  [0,1,2].forEach(v=>sprites["stall_"+v]=drawPropSprite("stall",v));
+  sprites.busstop=drawPropSprite("busstop");sprites.fountain=drawPropSprite("fountain");
+  sprites.bike=drawPropSprite("bike");
+  [0,1,2,3].forEach(v=>sprites["car_"+v]=drawPropSprite("car",v));
   const charCfgs={
     dad:{h:96,shirt:"#2E6B6B",pants:"#3a4a5c",hair:"#2c2118"},
     son:{h:82,shirt:"#E8873a",pants:"#4a6a8c",hair:"#241a12"}
   };
-  Object.values(NPCS).forEach(n=>charCfgs[n.id]={h:90,shirt:n.shirt,pants:"#54606a",hair:n.hair,hat:n.id==="npc_friend"?"#B33A32":null,skirt:["npc_aunt","npc_granny","npc_teacher"].includes(n.id)?shade(n.shirt,.82):null,bun:["npc_aunt","npc_granny"].includes(n.id)});
+  Object.values(NPCS).forEach(n=>charCfgs[n.id]={h:90,shirt:n.shirt,pants:"#54606a",hair:n.hair,hat:n.id==="npc_friend"?"#B33A32":(n.id==="npc_farmer_li"||n.id==="npc_ranger")?"#c9a86a":null,skirt:n.female?shade(n.shirt,.82):null,bun:n.female});
   Object.entries(charCfgs).forEach(([id,cfg])=>{
     ["down","up","side"].forEach(dir=>{for(let f=0;f<4;f++)
       sprites[`${id}_${dir}_${f}`]=drawCharSprite(cfg,dir,f)});
   });
   // shelf 打包到 2048 宽图集
   const names=Object.keys(sprites).sort((a,b)=>sprites[b].canvas.height-sprites[a].canvas.height);
-  let px=2,py=2,rowH=0;const W=2048;
+  let px=2,py=2,rowH=0;const W=4096;
   names.forEach(n=>{const s=sprites[n];
     if(px+s.canvas.width+2>W){px=2;py+=rowH+2;rowH=0}
     ATLAS.frames[n]={x:px,y:py,w:s.canvas.width,h:s.canvas.height,anchorX:s.anchorX,anchorY:s.anchorY,src:s.canvas};
@@ -623,9 +1100,7 @@ function drawSprite(ctx,name,screenX,screenY,scale,flip,alpha){
   ctx.restore();
 }
 
-/* ============================================================
-   引擎：grid-math / renderer / depth / pathfinding / input
-   ============================================================ */
+
 const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
 let VW=0,VH=0,DPR=1,SCALE=.6;
 function resize(){
@@ -643,29 +1118,52 @@ function camPos(){const p=S.chars[S.active];return g2s(p.col,p.row)}
 function toScreen(col,row){const [x,y]=g2s(col,row),[cx,cy]=camPos();
   return [VW/2+(x-cx)*SCALE,VH/2+(y-cy)*SCALE]}
 
-const GROUND_COLORS=["#6f9a52","#2F3E44","#9AA0A0","#b3a888","#c47a4a","#7aa85e","#4a8aa0"];
+const GROUND_COLORS=["#6f9a52","#2F3E44","#9AA0A0","#b3a888","#c47a4a","#7aa85e","#4a8aa0","#9a7a52","#a89a88","#5d8a4c","#d8c498","#7a6238","#67924c"];
 function hash2(c,r){let h=(c*374761393+r*668265263)^0x5bf03635;h=(h^(h>>13))*1274126177;return ((h^(h>>16))>>>0)/4294967295}
+const TILE_SPRITES={};
+(function(){for(let t=0;t<13;t++)for(let v=0;v<2;v++){
+  const c=mkCanvas(TW+2,TH+2),x=c.getContext("2d");
+  let col=GROUND_COLORS[t];
+  if(t===0)col=v?"#6f9a52":"#67924c";
+  if(t===3)col=v?"#b3a888":"#aa9f80";
+  poly(x,[[TW/2+1,1],[TW+1,TH/2+1],[TW/2+1,TH+1],[1,TH/2+1]],col,"rgba(30,50,40,.16)");
+  TILE_SPRITES[t+"_"+v]=c;
+}})();
 function drawGround(now){
   const [ccx,ccy]=[S.chars[S.active].col,S.chars[S.active].row];
-  const range=Math.ceil(Math.max(VW,VH)/(TW*SCALE))+4;
-  const c0=Math.floor(ccx-range),c1=Math.ceil(ccx+range);
-  const r0=Math.floor(ccy-range),r1=Math.ceil(ccy+range);
+  const corners=[[-VW/2,-VH/2],[VW/2,-VH/2],[-VW/2,VH/2],[VW/2,VH/2]]
+    .map(([x,y])=>s2g(x/SCALE,y/SCALE));
+  const c0=Math.floor(ccx+Math.min(...corners.map(k=>k[0])))-2;
+  const c1=Math.ceil(ccx+Math.max(...corners.map(k=>k[0])))+2;
+  const r0=Math.floor(ccy+Math.min(...corners.map(k=>k[1])))-2;
+  const r1=Math.ceil(ccy+Math.max(...corners.map(k=>k[1])))+2;
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){ // back-to-front + 视口裁剪
     const t=(c>=0&&r>=0&&c<MAP_W&&r<MAP_H)?MAP.layers.ground[r*MAP_W+c]:0;
     const [x,y]=toScreen(c+.5,r+.5),hw=TW/2*SCALE,hh=TH/2*SCALE;
     if(x<-hw*2||x>VW+hw*2||y<-hh*3||y>VH+hh*3)continue;
-    let col=GROUND_COLORS[t];
-    if(t===0)col=hash2(c,r)>.5?"#6f9a52":"#67924c";
-    if(t===3)col=(c+r)%2?"#b3a888":"#aa9f80";
-    poly(ctx,[[x,y-hh],[x+hw,y],[x,y+hh],[x-hw,y]],col,"rgba(30,50,40,.16)");
-    if(t===1){ // 马路标线
-      ctx.strokeStyle="rgba(240,230,210,.75)";ctx.lineWidth=Math.max(1.4,3*SCALE);
-      ctx.setLineDash([10*SCALE,9*SCALE]);
-      if(r===16){ctx.beginPath();ctx.moveTo(x-hw,y-hh/2);ctx.lineTo(x+hw,y+hh/2);ctx.stroke()}
-      ctx.setLineDash([]);
-      if(r===15||r===17){ctx.strokeStyle="#D9B84A";ctx.lineWidth=Math.max(1.2,2.4*SCALE);
-        const ox=r===15?hw*.5:-hw*.5,oy=r===15?-hh*.5:hh*.5;
-        ctx.beginPath();ctx.moveTo(x-hw+ox,y-hh+oy);ctx.lineTo(x+hw+ox,y+hh+oy);ctx.stroke()}
+    const spr=TILE_SPRITES[t+"_"+(((c+r)%2+2)%2)];
+    ctx.drawImage(spr,x-hw,y-hh,hw*2,hh*2);
+    if(t===1||t===7||t===8){ // 马路/桥面/台阶标线（街道网格）
+      const hRoad=ROADS_H.includes(r),vRoad=ROADS_V.includes(c);
+      ctx.strokeStyle=t===7?"rgba(90,58,34,.55)":"rgba(240,230,210,.75)";
+      ctx.lineWidth=Math.max(1.4,3*SCALE);
+      if(t===8){ // 台阶横纹
+        ctx.strokeStyle="rgba(90,80,66,.7)";ctx.lineWidth=Math.max(1.2,2.4*SCALE);
+        ctx.beginPath();ctx.moveTo(x-hw,y);ctx.lineTo(x+hw,y);ctx.stroke();
+      }else{
+        ctx.setLineDash([10*SCALE,9*SCALE]);
+        if(hRoad){ctx.beginPath();ctx.moveTo(x-hw,y-hh/2);ctx.lineTo(x+hw,y+hh/2);ctx.stroke()}
+        if(vRoad){ctx.beginPath();ctx.moveTo(x+hw,y-hh/2);ctx.lineTo(x-hw,y+hh/2);ctx.stroke()}
+        ctx.setLineDash([]);
+        if(t===7){ctx.strokeStyle="rgba(90,58,34,.6)";ctx.lineWidth=2;
+          ctx.beginPath();ctx.moveTo(x-hw,y-hh/2);ctx.lineTo(x+hw,y+hh/2);ctx.stroke()}
+      }
+      // 十字路口斑马线
+      if((ROADS_H.some(rc=>Math.abs(r-rc)===2)&&ROADS_V.includes(c))||
+         (ROADS_V.some(cc=>Math.abs(c-cc)===2)&&ROADS_H.includes(r))){
+        ctx.fillStyle="rgba(240,230,210,.8)";
+        ctx.fillRect(x-hw*.32,y-hh*.32,hw*.64,hh*.64);
+      }
     }else if(t===2){ // 人行道方砖
       ctx.strokeStyle="rgba(70,80,84,.4)";ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(x-hw/2,y-hh/2);ctx.lineTo(x+hw/2,y+hh/2);
@@ -688,33 +1186,42 @@ function drawGround(now){
 }
 /* A*（isometric-pathfinding：8方向、禁切角、octile 启发、路径平滑） */
 function findPath(sc,sr,tc,tr){
-  const W=MAP_W,H=MAP_H,key=(c,r)=>r*W+c;
-  const open=new Map(),came=new Map(),gs=new Map();
-  const h=(c,r)=>{const dx=Math.abs(c-tc),dy=Math.abs(r-tr);return dx+dy+(Math.SQRT2-2)*Math.min(dx,dy)};
+  // A* 二叉堆 open（大地图跨区寻路性能），8方向禁切角，octile启发
+  const W=MAP_W,key=(c,r)=>r*W+c;
+  const h=(c,r)=>{const dx=Math.abs(c-tc),dy=Math.abs(r-tr);
+    return dx+dy+(Math.SQRT2-2)*Math.min(dx,dy)};
   const start=[Math.round(sc),Math.round(sr)],goal=[Math.round(tc),Math.round(tr)];
   if(!walkableAt(goal[0]+.5,goal[1]+.5))return null;
-  open.set(key(...start),start);gs.set(key(...start),0);
-  const fs=new Map([[key(...start),h(...start)]]);
-  let budget=4000;
-  while(open.size&&budget-->0){
-    let cur=null,best=1e9;
-    for(const [k,v] of fs)if(open.has(k)&&v<best){best=v;cur=open.get(k)}
-    if(!cur)break;
+  const came=new Map(),gs=new Map([[key(...start),0]]);
+  const heap=[[h(...start),start]];
+  const push=item=>{heap.push(item);let i=heap.length-1;
+    while(i>0){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;
+      [heap[p],heap[i]]=[heap[i],heap[p]];i=p}};
+  const pop=()=>{const top=heap[0],last=heap.pop();
+    if(heap.length){heap[0]=last;let i=0;
+      for(;;){let l=i*2+1,r=l+1,m=i;
+        if(l<heap.length&&heap[l][0]<heap[m][0])m=l;
+        if(r<heap.length&&heap[r][0]<heap[m][0])m=r;
+        if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}
+    return top};
+  let budget=30000;
+  while(heap.length&&budget-->0){
+    const [,cur]=pop();
     if(cur[0]===goal[0]&&cur[1]===goal[1]){
       const path=[];let k=key(...cur),node=cur;
       while(node){path.unshift([node[0]+.5,node[1]+.5]);node=came.get(k);k=node?key(...node):null}
       return smoothPath(path);
     }
-    open.delete(key(...cur));
+    const cg=gs.get(key(...cur));
     for(let dc=-1;dc<=1;dc++)for(let dr=-1;dr<=1;dr++){
       if(!dc&&!dr)continue;
       const nc=cur[0]+dc,nr=cur[1]+dr;
       if(!walkableAt(nc+.5,nr+.5))continue;
       if(dc&&dr&&(!walkableAt(cur[0]+dc+.5,cur[1]+.5)||!walkableAt(cur[0]+.5,cur[1]+dr+.5)))continue;
-      const ng=gs.get(key(...cur))+((dc&&dr)?Math.SQRT2:1);
+      const ng=cg+((dc&&dr)?Math.SQRT2:1);
       if(ng<(gs.get(key(nc,nr))??1e9)){
-        gs.set(key(nc,nr),ng);fs.set(key(nc,nr),ng+h(nc,nr));
-        came.set(key(nc,nr),cur);open.set(key(nc,nr),[nc,nr]);
+        gs.set(key(nc,nr),ng);came.set(key(nc,nr),cur);
+        push([ng+h(nc,nr),[nc,nr]]);
       }
     }
   }
@@ -764,15 +1271,20 @@ function startNav(loc){
 function cancelNav(){nav=null;document.getElementById("cancelNav").style.display="none"}
 
 /* NPC FSM（gamedev-game-ai：idle→walk→idle，感知/决策/寻路/转向分层） */
-const car={col:-2,row:16.4,speed:5.2};
+const cars=[ // 多辆双向（横路三条）
+ {col:6,row:18.6,speed:4.6,v:0,dir:1},{col:88,row:20.4,speed:-4.2,v:1,dir:-1},
+ {col:40,row:38.6,speed:5.0,v:2,dir:1},{col:70,row:40.4,speed:-4.6,v:3,dir:-1},
+ {col:20,row:58.6,speed:4.4,v:1,dir:1},{col:92,row:60.4,speed:-5.0,v:0,dir:-1}];
 function updateNPCs(dt){
   S.npcs.forEach(n=>{
     n.timer-=dt;n.bubble=Math.max(0,n.bubble-dt);
     if(n.state==="idle"){
       n.moving=false;
       if(n.timer<=0){
-        const home=LOCATIONS.find(l=>l.id===NPCS[n.id].home);
-        const tc=home.door.col+(Math.random()*10-5),tr=(Math.random()<.5?13.6:19.6)+(Math.random()*1.4-.7);
+        // 作息巡逻：多在驻地附近，偶尔跨区串门
+        const home=LOC_BY_ID[NPCS[n.id].home];
+        const dest=Math.random()<.22?LOCATIONS[Math.floor(Math.random()*LOCATIONS.length)]:home;
+        const tc=dest.door.col+(Math.random()*8-4),tr=dest.door.row+(Math.random()*3-1);
         const path=findPath(n.col,n.row,tc,tr);
         if(path&&path.length>1){n.path=path.slice(1);n.state="walk"}
         n.timer=2.5+Math.random()*4;
@@ -787,7 +1299,8 @@ function updateNPCs(dt){
       n.frameT=(n.frameT||0)+dt*8;n.frame=Math.floor(n.frameT)%4;
     }
   });
-  car.col+=car.speed*dt;if(car.col>MAP_W+3)car.col=-3;
+  cars.forEach(car=>{car.col+=car.speed*dt;
+    if(car.col>MAP_W+3)car.col=-3;if(car.col<-3)car.col=MAP_W+3});
 }
 
 /* 渲染主循环（canvas2d-isometric-renderer + depth-sorting-occlusion） */
@@ -815,7 +1328,7 @@ function render(now){
   if(started)update(dt);
   ctx.setTransform(DPR,0,0,DPR,0,0);
   // 天空/远景底衬（边界外实景延续：草地渐变+远楼剪影）
-  const mins=S.minutes,dayF=mins<17*60?1:mins<19.5*60?.72:.42;
+  const mins=S.minutes,dayF=mins<6.5*60?.42:mins<8*60?.78:mins<17*60?1:mins<19.5*60?.72:.42;
   const sky=ctx.createLinearGradient(0,0,0,VH);
   sky.addColorStop(0,dayF>.8?"#8fc3c9":dayF>.55?"#c98a5b":"#1d3448");
   sky.addColorStop(.55,dayF>.8?"#b8d3b0":"#8a7a5e");
@@ -841,12 +1354,14 @@ function render(now){
   }
   // 物件层深度排序：depth=row+col，多格建筑按最前格
   const drawList=[];
-  LOCATIONS.forEach(L=>drawList.push({depth:(L.col+L.w/2)+(L.row+L.d/2)-1.2,kind:"loc",L}));
-  DECO_BUILDINGS.forEach((b,i)=>drawList.push({depth:(b.col+b.w/2)+(b.row+b.d/2)-1.2,kind:"deco",b,i}));
-  MAP.layers.objects.forEach(o=>drawList.push({depth:o.col+o.row,kind:"prop",o}));
+  const pc=S.chars[S.active];
+  const near=(c,r)=>Math.abs(c-pc.col)<34&&Math.abs(r-pc.row)<34;
+  LOCATIONS.forEach(L=>{if(near(L.col,L.row))drawList.push({depth:(L.col+L.w/2)+(L.row+L.d/2)-1.2,kind:"loc",L})});
+  DECO_BUILDINGS.forEach((b,i)=>{if(near(b.col,b.row))drawList.push({depth:(b.col+b.w/2)+(b.row+b.d/2)-1.2,kind:"deco",b,i})});
+  MAP.layers.objects.forEach(o=>{if(near(o.col,o.row))drawList.push({depth:o.col+o.row,kind:"prop",o})});
   Object.entries(S.chars).forEach(([id,p])=>drawList.push({depth:p.col+p.row,kind:"char",id,p}));
   S.npcs.forEach(n=>drawList.push({depth:n.col+n.row,kind:"npc",n}));
-  drawList.push({depth:car.col+car.row,kind:"car"});
+  cars.forEach(car=>drawList.push({depth:car.col+car.row,kind:"car",car}));
   drawList.sort((a,b)=>a.depth-b.depth);
   for(const it of drawList){
     if(it.kind==="loc"||it.kind==="deco"){
@@ -855,7 +1370,7 @@ function render(now){
       if(x<-420*SCALE||x>VW+420*SCALE||y<-520*SCALE||y>VH+220*SCALE)continue;
       // 建筑精灵锚点在占地前角，换算到前边中点
       const [ax,ay]=toScreen(b.col+b.w,b.row+b.d);
-      const frameName=it.kind==="loc"?"bld_"+b.id:"deco_"+it.i;
+      const frameName=it.kind==="loc"?"bld_"+b.id:"deco_"+(it.i%3);
       const alpha=fadeAlpha(frameName,occludedBy(frameName,ax,ay,it.depth)?.35:1,dt);
       drawSprite(ctx,frameName,ax,ay,SCALE,false,alpha);
       if(it.kind==="loc"&&PLAQUE_OFFSETS[b.id]){
@@ -865,13 +1380,14 @@ function render(now){
     }else if(it.kind==="prop"){
       const [x,y]=toScreen(it.o.col,it.o.row);
       if(x<-160||x>VW+160||y<-240||y>VH+80)continue;
-      const pFrame=it.o.type==="tree"?"tree_"+it.o.v:it.o.type;
+      const pFrame=(it.o.type==="tree"||it.o.type==="stall")?it.o.type+"_"+it.o.v:it.o.type;
       const pAlpha=it.o.type==="tree"
         ?fadeAlpha("tree@"+it.o.col+","+it.o.row,occludedBy(pFrame,x,y,it.depth)?.35:1,dt):1;
       drawSprite(ctx,pFrame,x,y,SCALE,false,pAlpha);
     }else if(it.kind==="car"){
-      const [x,y]=toScreen(car.col,car.row);
-      if(x>-220&&x<VW+220)drawSprite(ctx,"car",x,y,SCALE,false);
+      const [x,y]=toScreen(it.car.col,it.car.row);
+      if(x>-220&&x<VW+220&&y>-160&&y<VH+120)
+        drawSprite(ctx,"car_"+it.car.v,x,y,SCALE,it.car.dir<0);
     }else{
       const p=it.p||it.n,id=it.id||it.n.id;
       const [x,y]=toScreen(p.col,p.row);
@@ -919,7 +1435,7 @@ function render(now){
       ctx.fillStyle="rgba(10,30,34,.92)";ctx.strokeStyle="rgba(217,168,78,.55)";ctx.lineWidth=1;
       roundRect(ctx,lx,ly,tw,27,6);ctx.fill();ctx.stroke();
       ctx.fillStyle="#E8C98A";ctx.font="700 15px sans-serif";ctx.textAlign="center";
-      ctx.fillText(LOC_GLYPH[labelLoc.id]||"⌂",lx+16,ly+19);
+      ctx.fillText(labelLoc.glyph||"⌂",lx+16,ly+19);
       ctx.restore();
       ctx.fillStyle="#F3E5C3";ctx.font="600 13px sans-serif";ctx.textAlign="left";
       ctx.fillText(labelLoc.name,lx+30,ly+18);
@@ -929,7 +1445,27 @@ function render(now){
   }
   // 昼夜罩层
   if(dayF<1){ctx.fillStyle=`rgba(16,30,58,${(1-dayF)*.42})`;ctx.fillRect(0,0,VW,VH)}
-  if(frameCount%20===0)drawMinimap();
+  if(dayF<.8){ // 夜晚路灯光晕
+    ctx.save();ctx.globalCompositeOperation="lighter";
+    MAP.layers.objects.forEach(o=>{if(o.type!=="lamp")return;
+      const [x,y]=toScreen(o.col,o.row);
+      if(x<-90||x>VW+90||y<-90||y>VH+90)return;
+      const gr=ctx.createRadialGradient(x,y-62*SCALE,2,x,y-62*SCALE,66*SCALE);
+      gr.addColorStop(0,"rgba(242,198,109,.34)");gr.addColorStop(1,"rgba(242,198,109,0)");
+      ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y-62*SCALE,66*SCALE,0,7);ctx.fill()});
+    ctx.restore();
+  }
+  if(S.world.weather==="rain"&&started){ // 雨丝
+    ctx.save();ctx.strokeStyle="rgba(190,220,240,.5)";ctx.lineWidth=1.3;
+    ctx.beginPath();
+    for(let i=0;i<90;i++){
+      const rx=(i*137+now*.55)%(VW+60)-30, ry=(i*211+now*.95)%(VH+40)-20;
+      ctx.moveTo(rx,ry);ctx.lineTo(rx-5,ry+15);
+    }
+    ctx.stroke();ctx.restore();
+    ctx.fillStyle="rgba(40,60,80,.14)";ctx.fillRect(0,0,VW,VH);
+  }
+  if(frameCount%45===0)drawMinimap();
 }
 requestAnimationFrame(render);
 
@@ -998,6 +1534,57 @@ function update(dt){
     }
   }
   if(!p.moving)p.frame=0;
+  // 伙伴（另一角色）：跟随或闲逛
+  {
+    const other=S.chars[S.active==="dad"?"son":"dad"];
+    const dist=Math.hypot(p.col-other.col,p.row-other.row);
+    other.moving=false;
+    if(S.world.partnerMode==="follow"&&dist>2.1&&!document.querySelector(".modal.open")){
+      if(dist>14){other.col=p.col+1;other.row=p.row+1} // 落太远直接跟上
+      else{
+        if(!other.path||!other.path.length||frameCount%50===0){
+          const path=findPath(other.col,other.row,p.col,p.row);
+          other.path=path?path.slice(1):[];
+        }
+        if(other.path&&other.path.length){
+          const [tc,tr]=other.path[0],dc=tc-other.col,dr=tr-other.row,dd=Math.hypot(dc,dr);
+          if(dd<.14)other.path.shift();
+          else{const sp=Math.min(3.7*dt,dd);
+            tryMove(other,dc/dd*sp,dr/dd*sp);
+            other.dir=dirFromGrid(dc,dr);other.moving=true;
+            other.frameT=(other.frameT||0)+dt*8;other.frame=Math.floor(other.frameT)%4}
+        }
+      }
+    }else if(S.world.partnerMode==="wander"&&!document.querySelector(".modal.open")){
+      other.timer=(other.timer||0)-dt;
+      if(other.timer<=0){other.timer=3+Math.random()*4;
+        const dest=LOCATIONS[Math.floor(Math.random()*LOCATIONS.length)];
+        const path=findPath(other.col,other.row,dest.door.col,dest.door.row);
+        other.path=path?path.slice(1):[]}
+      if(other.path&&other.path.length){
+        const [tc,tr]=other.path[0],dc=tc-other.col,dr=tr-other.row,dd=Math.hypot(dc,dr);
+        if(dd<.14)other.path.shift();
+        else{const sp=Math.min(2.2*dt,dd);
+          tryMove(other,dc/dd*sp,dr/dd*sp);
+          other.dir=dirFromGrid(dc,dr);other.moving=true;
+          other.frameT=(other.frameT||0)+dt*8;other.frame=Math.floor(other.frameT)%4}
+      }
+    }
+    if(!other.moving)other.frame=0;
+    const btn=document.getElementById("interactBtn");
+    if(btn)btn.style.display=(dist<2.6&&!document.querySelector(".modal.open"))?"block":"none";
+  }
+  if(typeof interactCd!=="undefined"&&interactCd>0)interactCd-=dt;
+  // 时钟缓慢推进 + 随机事件计时（走动时）
+  S._clockAcc=(S._clockAcc||0)+dt;
+  if(S._clockAcc>20){S._clockAcc=0;S.minutes+=5;
+    if(S.minutes>=22*60)S.minutes=22*60;
+    if(typeof refreshHUD==="function")refreshHUD();save()}
+  if(p.moving&&!document.querySelector(".modal.open")){
+    S.world.eventCd-=dt;
+    if(S.world.eventCd<=0){S.world.eventCd=55+Math.random()*50;
+      if(typeof triggerEvent==="function")triggerEvent()}
+  }
   updateNPCs(dt);
   // 门口触发介绍卡
   if(!insideLoc&&!document.querySelector(".modal.open")){
@@ -1007,9 +1594,13 @@ function update(dt){
   }
 }
 
-/* ============================================================
-   UI（gamedev-game-ui-ux：锚点布局/小HUD/安全区/事件驱动刷新）
-   ============================================================ */
+
+
+/* ================================================================
+   UI 与主体系统（gamedev-game-ui-ux：锚点布局/小HUD/安全区/
+   同类面板统一固定尺寸、只纵向滚动、文字显示全面）
+   底部6栏：出行(地图)/背包/手机/成长/休息/更多
+   ================================================================ */
 const ICONS={
  map:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>',
  goal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
@@ -1028,10 +1619,14 @@ const ICONS={
  work:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/>',
  walk:'<path d="M8 4c2 0 3 2 3 4l-1 6c-.2 1.6-2.4 1.8-3 .4L6 8c-.4-2 .6-4 2-4zM16 10c2 0 3 2 3 4l-1 6c-.2 1.6-2.4 1.8-3 .4l-1-6.4c-.4-2 .6-4 2-4z"/>',
  bag:'<path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/>',
+ phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ growth:'<path d="M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 8-8 7zM12 13c0-4-3-7-8-7 0 5 3 8 8 7z"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
 const svgIcon=n=>`<svg viewBox="0 0 24 24">${ICONS[n]||ICONS.goal}</svg>`;
 const $=id=>document.getElementById(id);
+const weatherOf=()=>WEATHERS.find(w=>w.id===S.world.weather)||WEATHERS[0];
+const WEEK=["一","二","三","四","五","六","日"];
 function refreshHUD(){
   $("statusCard").innerHTML=["dad","son"].map(id=>{
     const p=S.chars[id];
@@ -1043,96 +1638,289 @@ function refreshHUD(){
   }).join("");
   document.querySelectorAll("[data-char]").forEach(el=>el.onclick=()=>{
     S.active=el.dataset.char;cancelNav();hideIntro();refreshHUD();save();});
-  $("dayTxt").textContent=`第${S.day}天 · 晴`;
+  $("dayTxt").textContent=`第${S.day}天·周${WEEK[(S.day-1)%7]} ${weatherOf().icon}${weatherOf().name}`;
   $("clockTxt").textContent=`${String(Math.floor(S.minutes/60)).padStart(2,"0")}:${String(S.minutes%60).padStart(2,"0")}`;
   $("coinTxt").textContent="🪙 "+S.shared.coins;
   $("closeTxt").textContent="亲密度 "+S.shared.closeness;
+  const q=QUESTS[S.shared.questIdx];
+  $("questCard").innerHTML=q
+    ?`<b>🎯 ${q.name}</b><span>${q.progress(S)}</span>`
+    :`<b>🎯 共同目标全部完成</b><span>自由探索大世界吧</span>`;
+  const unread=S.shared.messages.filter(m=>!m.read).length;
+  const badge=$("phoneBadge");
+  if(badge){badge.style.display=unread?"flex":"none";badge.textContent=unread}
 }
-const NAV=[["walk","出行"],["map","地图"],["bag","背包"],["goal","目标"],["sleep","休息"],["more","更多"]];
-$("nav").innerHTML=NAV.map(([k,n])=>`<button class="navbtn" data-nav="${k}">${svgIcon(k)}${n}</button>`).join("");
-function showInfo(title,html){
-  $("infoTitle").textContent=title;$("infoBody").innerHTML=html;
-  $("infoModal").classList.add("open");
+function addMessage(from,text){
+  S.shared.messages.unshift({from,text,day:S.day,read:false});
+  S.shared.messages=S.shared.messages.slice(0,30);
 }
-document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
-  const k=b.dataset.nav;
-  document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("on",x===b));
-  if(k==="map"||k==="walk"){openMap()}
-  else if(k==="goal"){showGoal()}
-  else if(k==="sleep"){sleep()}
-  else if(k==="bag"){
-    const items=S.shared.items.length?"🎒 露营用品 ×1":"背包还空着，去商店看看吧。";
-    showInfo("背包",`${items}<br>🪙 金币 ${S.shared.coins} · 亲密度 ${S.shared.closeness}`);
-  }
-  else if(k==="more"){
-    showInfo("更多",
-      `<button class="ghostbtn" id="moreSwap">切换到${S.active==="dad"?"铭阳":"爸爸"}</button>`+
-      `<button class="ghostbtn" id="moreHelp">玩法说明</button>`+
-      `<button class="ghostbtn" id="moreRestart">重新开始</button>`);
-    $("moreSwap").onclick=()=>{S.active=S.active==="dad"?"son":"dad";cancelNav();hideIntro();
-      $("infoModal").classList.remove("open");refreshHUD();save()};
-    $("moreHelp").onclick=()=>showInfo("玩法说明",
-      "手指在屏幕任意处滑动，摇杆出现，人物居中行走。<br>"+
-      "走到建筑门口进室内，和 NPC 聊天、做行动赚钱。<br>"+
-      "底部「地图」选地点，步行前往会画金色路线自动走。<br>"+
-      "3 天共同目标：赚 300 金币，买齐露营用品。");
-    $("moreRestart").onclick=()=>{$("infoModal").classList.remove("open");begin(true)};
-  }
-});
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
-$("cancelNav").onclick=cancelNav;
-
+/* ---------- 通用面板（统一固定尺寸） ---------- */
+function showPanel(title,html,tabs){$("toast").style.display="none";
+  $("panelTitle").textContent=title;
+  $("panelTabs").innerHTML=tabs?tabs.map(([k,n],i)=>
+    `<button data-ptab="${k}" class="${i===0?"on":""}">${n}</button>`).join(""):"";
+  $("panelTabs").style.display=tabs?"flex":"none";
+  $("panelBody").innerHTML=html;
+  $("panelModal").classList.add("open");
+}
+function closePanel(){$("panelModal").classList.remove("open")}
 function toast(title,lines){
   $("toastTitle").textContent=title;
   $("toastBody").innerHTML=lines.map(l=>`<div class="line">${l}</div>`).join("");
   $("toast").style.display="block";
-  clearTimeout(toast._t);toast._t=setTimeout(()=>$("toast").style.display="none",2600);
+  clearTimeout(toast._t);toast._t=setTimeout(()=>$("toast").style.display="none",3200);
 }
-/* 统一结算（life-sim effects 格式，正绿负红） */
-function applyEffects(eff,title){
+$("toast").onclick=()=>$("toast").style.display="none";
+
+/* ---------- 统一结算（life-sim effects，正绿负红，含技能/好感/物品） ---------- */
+function applyEffects(eff,title,opts={}){
   const p=S.chars[S.active],lines=[];
   const add=(label,v,unit="")=>{if(v)lines.push(`${label} <span class="${v>0?"pos":"neg"}">${v>0?"+":""}${v}${unit}</span>`)};
-  if(eff.time_min){S.minutes+=eff.time_min;lines.push(`时间 +${eff.time_min}分钟`)}
-  if(eff.coins){S.shared.coins=Math.max(0,S.shared.coins+eff.coins);add("金币",eff.coins)}
-  if(eff.stamina){p.stamina=Math.max(0,Math.min(100,p.stamina+eff.stamina));add("体力",eff.stamina)}
-  if(eff.mood){p.mood=Math.max(0,Math.min(100,p.mood+eff.mood));add("心情",eff.mood)}
-  if(eff.closeness){S.shared.closeness+=eff.closeness;add("亲密度",eff.closeness)}
-  if(eff.goal_progress&&eff.goal_progress.earn_coins)S.shared.earn+=eff.goal_progress.earn_coins;
-  if(eff.items_add)eff.items_add.forEach(i=>{if(!S.shared.items.includes(i)){S.shared.items.push(i);lines.push("获得 露营用品")}});
-  if(S.minutes>=21*60){lines.push("天黑了，该回家睡觉啦")}
+  if(eff.time_min){S.minutes+=eff.time_min;lines.push(`⏰ 时间 +${eff.time_min}分钟`)}
+  if(eff.coins){S.shared.coins=Math.max(0,S.shared.coins+eff.coins);add("🪙 金币",eff.coins);
+    if(eff.coins>0){S.shared.stats.earn+=eff.coins;S.shared.stats.todayEarn+=eff.coins}}
+  const clamp=v=>Math.max(0,Math.min(100,v));
+  if(eff.stamina){p.stamina=clamp(p.stamina+eff.stamina);add("⚡ 体力",eff.stamina)}
+  if(eff.mood){p.mood=clamp(p.mood+eff.mood);add("😊 心情",eff.mood)}
+  if(eff.satiety){p.satiety=clamp(p.satiety+eff.satiety);add("🍚 饱腹",eff.satiety)}
+  if(eff.health){p.health=clamp(p.health+eff.health);add("❤ 健康",eff.health)}
+  if(eff.closeness){S.shared.closeness+=eff.closeness;add("💛 亲密度",eff.closeness)}
+  if(eff.favor&&opts.npc){
+    S.shared.favor[opts.npc]=(S.shared.favor[opts.npc]||0)+eff.favor;
+    add("💬 "+NPCS[opts.npc].name+"好感",eff.favor);
+  }
+  if(eff.skill)for(const [k,v] of Object.entries(eff.skill)){
+    const sk=S.shared.skills[k];if(!sk)continue;
+    sk.exp+=v;add(SKILLS[k].icon+" "+SKILLS[k].name+"经验",v);
+    while(sk.exp>=skillNeed(sk.lv)){sk.exp-=skillNeed(sk.lv);sk.lv++;
+      lines.push(`⭐ ${SKILLS[k].name}升到 ${sk.lv} 级！`);
+      addMessage("成长","⭐ "+SKILLS[k].name+"升到"+sk.lv+"级啦！");}
+  }
+  if(eff.items_add)eff.items_add.forEach(i=>{
+    S.shared.bag[i]=(S.shared.bag[i]||0)+1;
+    lines.push(`🎒 获得 ${ITEMS[i]?ITEMS[i].icon+" "+ITEMS[i].name:i}`)});
+  if(eff.items_use)eff.items_use.forEach(i=>{
+    if(S.shared.bag[i]>0){S.shared.bag[i]--;if(!S.shared.bag[i])delete S.shared.bag[i]}});
+  S.shared.stats.actions++;S.shared.stats.todayActions++;
+  if(S.minutes>=21*60)lines.push("🌙 天黑了，该回家睡觉啦");
+  checkQuest();checkAchievements();
   refreshHUD();save();
   toast(title,lines.length?lines:["完成"]);
+  return lines;
 }
-function sleep(){
-  S.day++;S.minutes=7*60;
-  Object.values(S.chars).forEach(p=>{p.stamina=100;p.mood=Math.round(p.mood+(60-p.mood)/2);
-    p.col=p===S.chars.dad?9:10.2;p.row=14.2});
-  cancelNav();hideIntro();refreshHUD();save();
-  toast("父子小镇日报",[`第${S.day}天开始啦`,`累计赚到 ${S.shared.earn} 金币`,`露营用品 ${S.shared.items.length?"已买齐 ✓":"还没买"}`]);
+function checkQuest(){
+  const q=QUESTS[S.shared.questIdx];
+  if(q&&q.check(S)){
+    S.shared.questIdx++;
+    const next=QUESTS[S.shared.questIdx];
+    addMessage("共同目标","🎉 完成「"+q.name+"」！"+(next?"新目标："+next.name:"全部目标完成！"));
+    setTimeout(()=>toast("🎉 共同目标完成",[q.name,next?"新目标："+next.name:"大世界任你逛"]),400);
+    S.shared.coins+=50;
+  }
 }
-function showGoal(){
-  $("goalBody").innerHTML=
-   `3天共同目标：赚到 <b>300</b> 金币（已赚 ${S.shared.earn}）<br>`+
-   `买齐露营用品（${S.shared.items.length?"已买齐 ✓":"去商店买，80金币"}）<br>`+
-   `亲密度 ${S.shared.closeness} · 第${S.day}天<br>`+
-   `<span style="opacity:.8">没达成也不怕，顺延一天继续。</span>`;
-  $("goalModal").classList.add("open");
+function checkAchievements(){
+  ACHIEVEMENTS.forEach(a=>{
+    if(!S.shared.achievements.includes(a.id)&&a.check(S)){
+      S.shared.achievements.push(a.id);
+      addMessage("相册","🏅 解锁成就「"+a.name+"」"+a.icon);
+    }});
 }
 
-/* 介绍卡 → 室内（原版流程） */
+/* ---------- 睡觉 / 日报 / 天气推进 ---------- */
+function sleep(){
+  const report=[`第${S.day}天 · ${SEASONS[S.world.season]}季 · ${weatherOf().name}`,
+    `今日赚到 🪙${S.shared.stats.todayEarn} · 做了 ${S.shared.stats.todayActions} 件事`,
+    `亲密度 ${S.shared.closeness} · 金币 ${S.shared.coins}`];
+  const q=QUESTS[S.shared.questIdx];
+  if(q)report.push("🎯 "+q.name+"："+q.progress(S));
+  S.day++;S.minutes=7*60;
+  if(S.day%7===1)S.world.season=(S.world.season+1)%4;
+  const roll=Math.random();
+  S.world.weather=roll<.55?"sunny":roll<.82?"cloudy":"rain";
+  Object.values(S.chars).forEach((p,i)=>{
+    p.stamina=100;p.satiety=Math.max(55,p.satiety);
+    p.mood=Math.round(p.mood+(62-p.mood)/2);
+    p.health=Math.min(100,p.health+6);
+    p.col=i===0?8:9.4;p.row=12.6;p.moving=false});
+  S.shared.stats.todayEarn=0;S.shared.stats.todayActions=0;
+  addMessage("小镇广播",`第${S.day}天，${SEASONS[S.world.season]}季，天气${weatherOf().name}${weatherOf().icon}。`+
+    (S.world.weather==="rain"?"带伞，户外行动更费体力。":"适合出门逛逛。"));
+  cancelNav();hideIntro();closePanel();refreshHUD();save();
+  showPanel("📰 父子小镇日报",
+    report.map(l=>`<div class="rowline">${l}</div>`).join("")+
+    `<div class="rowline">🌤 明天：第${S.day}天 · 周${WEEK[(S.day-1)%7]} · ${weatherOf().icon}${weatherOf().name}</div>
+     <button class="bigbtn wide" onclick="closePanel()">开始新的一天</button>`);
+}
+
+/* ---------- 背包 ---------- */
+function showBag(){
+  const entries=Object.entries(S.shared.bag).filter(([,n])=>n>0);
+  let html=`<div class="rowline">🪙 金币 ${S.shared.coins} · 💛 亲密度 ${S.shared.closeness} · 🎒 共享背包</div>
+    <div class="bag-grid">`;
+  const cells=Math.max(12,Math.ceil(entries.length/4)*4);
+  for(let i=0;i<cells;i++){
+    const e=entries[i];
+    if(e){const it=ITEMS[e[0]];
+      html+=`<button class="bag-cell" data-item="${e[0]}">
+        <span class="bic">${it.icon}</span><span class="bnm">${it.name}</span>
+        <span class="bct">×${e[1]}</span></button>`;
+    }else html+=`<div class="bag-cell empty"></div>`;
+  }
+  html+=`</div><div id="bagDetail" class="rowline">点物品查看，使用或送给对方。</div>`;
+  showPanel("🎒 背包",html);
+  document.querySelectorAll("[data-item]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.item,it=ITEMS[id],other=S.active==="dad"?"铭阳":"爸爸";
+    $("bagDetail").innerHTML=`<b>${it.icon} ${it.name}</b> ×${S.shared.bag[id]}<br>${it.desc}<br>
+      <button class="ghostbtn" id="bagUse">自己使用</button>
+      <button class="ghostbtn" id="bagGift">送给${other}</button>`;
+    $("bagUse").onclick=()=>{applyEffects({items_use:[id],...it.use},"使用"+it.name);showBag()};
+    $("bagGift").onclick=()=>{applyEffects({items_use:[id],closeness:3,mood:4},"送给"+other);showBag()};
+  });
+}
+/* ---------- 手机：消息/天气/相册/日历 ---------- */
+function showPhone(tab="msg"){
+  const tabs=[["msg","💬 消息"],["weather","🌤 天气"],["album","📷 相册"],["cal","📅 日历"]];
+  let html="";
+  if(tab==="msg"){
+    html=S.shared.messages.length?S.shared.messages.map(m=>
+      `<div class="msg ${m.read?"":"unread"}"><b>${m.from}</b><span>第${m.day}天</span><p>${m.text}</p></div>`).join("")
+      :`<div class="rowline">暂无消息</div>`;
+  }else if(tab==="weather"){
+    const w=weatherOf();
+    html=`<div class="weather-big">${w.icon}<b>${w.name}</b><span>${SEASONS[S.world.season]}季 · 第${S.day}天</span></div>
+      <div class="rowline">${S.world.weather==="rain"?"🌧 雨天户外行动多费体力，室内学习更划算。":
+        S.world.weather==="cloudy"?"⛅ 多云不晒，适合去山坡和河边。":"☀ 晴天适合公园、球场和露营。"}</div>
+      <div class="rowline">昼夜：清晨微光 / 白天明亮 / 黄昏暖橙 / 夜晚路灯亮起。</div>`;
+  }else if(tab==="album"){
+    html=`<div class="bag-grid">`+ACHIEVEMENTS.map(a=>{
+      const got=S.shared.achievements.includes(a.id);
+      return `<div class="bag-cell ${got?"":"empty"}"><span class="bic">${got?a.icon:"🔒"}</span>
+        <span class="bnm">${a.name}</span><span class="bct">${got?"已解锁":a.desc}</span></div>`;
+    }).join("")+`</div><div class="rowline">去过地点 ${Object.keys(S.shared.stats.visits).length}/${LOCATIONS.length} · 成就 ${S.shared.achievements.length}/${ACHIEVEMENTS.length}</div>`;
+  }else{
+    const festivals={1:"🎉 小镇迎新日",7:"🏮 河边灯会",14:"🌸 花朝节",21:"🎈 游乐场嘉年华",28:"🍎 果园丰收节"};
+    let cells="";
+    for(let d=1;d<=28;d++){
+      const cur=((S.day-1)%28)+1===d;
+      cells+=`<div class="cal-cell ${cur?"cur":""}">${d}${festivals[d]?`<span>${festivals[d].split(" ")[0]}</span>`:""}</div>`;
+    }
+    html=`<div class="rowline">${SEASONS[S.world.season]}季 · 第${S.day}天 · 周${WEEK[(S.day-1)%7]}</div>
+      <div class="cal-grid">${cells}</div>`+
+      Object.entries(festivals).map(([d,n])=>`<div class="rowline">${d}日 ${n}</div>`).join("");
+  }
+  showPanel("📱 手机",html,tabs);
+  document.querySelectorAll("[data-ptab]").forEach(b=>{
+    b.classList.toggle("on",b.dataset.ptab===tab);
+    b.onclick=()=>showPhone(b.dataset.ptab)});
+  if(tab==="msg"){S.shared.messages.forEach(m=>m.read=true);refreshHUD();save()}
+}
+/* ---------- 成长：技能/证书 ---------- */
+function showGrowth(){
+  let html=Object.values(SKILLS).map(sk=>{
+    const s=S.shared.skills[sk.id],need=skillNeed(s.lv);
+    return `<div class="skill-row"><span class="sic">${sk.icon}</span>
+      <div class="smid"><b>${sk.name} Lv.${s.lv}</b>
+      <div class="sbar"><i style="width:${Math.min(100,s.exp/need*100)}%;background:${sk.color}"></i></div></div>
+      <span class="sexp">${s.exp}/${need}</span></div>`;
+  }).join("");
+  const certs=Object.values(SKILLS).filter(sk=>S.shared.skills[sk.id].lv>=3);
+  html+=`<div class="rowline">🏅 证书：${certs.length?certs.map(c=>c.icon+c.name+"小能手").join("、"):"技能到3级颁发证书"}</div>
+    <div class="rowline">🎯 当前目标：${QUESTS[S.shared.questIdx]?QUESTS[S.shared.questIdx].name+"（"+QUESTS[S.shared.questIdx].progress(S)+"）":"全部完成"}</div>`;
+  showPanel("🌱 成长",html);
+}
+/* ---------- 休息 / 更多 / 家长设置 ---------- */
+function showRest(){
+  const p=S.chars[S.active];
+  showPanel("🌙 休息",`
+    <div class="rowline">${S.active==="dad"?"爸爸":"铭阳"}：⚡体力 ${p.stamina} · 😊心情 ${p.mood} · 🍚饱腹 ${p.satiety} · ❤健康 ${p.health}</div>
+    <div class="rowline">回家睡觉推进到第二天早上7点，恢复体力，生成日报。</div>
+    <button class="bigbtn wide" id="restSleep">回家睡觉</button>
+    <button class="ghostbtn wide" id="restHome">先导航回家</button>`);
+  $("restSleep").onclick=sleep;
+  $("restHome").onclick=()=>{closePanel();startNav(LOC_BY_ID.home)};
+}
+function showMore(){
+  showPanel("··· 更多",`
+    <button class="ghostbtn wide" id="moreSwap">切换到${S.active==="dad"?"铭阳":"爸爸"}</button>
+    <button class="ghostbtn wide" id="moreFollow">伙伴模式：${S.world.partnerMode==="follow"?"跟随我":"自己闲逛"}（点切换）</button>
+    <button class="ghostbtn wide" id="moreParent">🔒 家长设置</button>
+    <button class="ghostbtn wide" id="moreHelp">玩法说明</button>
+    <button class="ghostbtn wide" id="moreRestart">重新开始</button>`);
+  $("moreSwap").onclick=()=>{S.active=S.active==="dad"?"son":"dad";cancelNav();hideIntro();closePanel();refreshHUD();save()};
+  $("moreFollow").onclick=()=>{S.world.partnerMode=S.world.partnerMode==="follow"?"wander":"follow";save();showMore()};
+  $("moreParent").onclick=showParentGate;
+  $("moreHelp").onclick=()=>showPanel("玩法说明",
+    `<div class="rowline">手指在屏幕任意处滑动，摇杆出现，人物居中行走；走到建筑后面，建筑会变透明。</div>
+     <div class="rowline">大世界三区：小镇中心、河边（过桥）、山坡（台阶路），共${LOCATIONS.length}个地点。</div>
+     <div class="rowline">走到门口进室内，和NPC聊天、做行动赚钱涨技能；购物进背包，可使用或互赠。</div>
+     <div class="rowline">底部「出行」打开地图，选地点步行前往，地面金色虚线指引自动走。</div>
+     <div class="rowline">共同目标一环接一环，没达成也不惩罚，顺延继续。</div>`);
+  $("moreRestart").onclick=()=>{closePanel();begin(true)};
+}
+function showParentGate(){
+  showPanel("🔒 家长设置",`
+    <div class="rowline">请输入家长密码（初始 1234）</div>
+    <input id="parentPin" type="password" inputmode="numeric" maxlength="4" class="pin-input" placeholder="••••">
+    <button class="bigbtn wide" id="parentGo">进入</button>`);
+  $("parentGo").onclick=()=>{
+    if($("parentPin").value==="1234")showParent();
+    else toast("密码不对",["再想想，初始密码1234"]);
+  };
+}
+function showParent(){
+  showPanel("🔒 家长设置",`
+    <button class="ghostbtn wide" id="parQuiz">答题加成：${S.device.quiz?"开":"关"}（点切换）</button>
+    <button class="ghostbtn wide" id="parCoins">金币 +100</button>
+    <button class="ghostbtn wide" id="parCoins2">金币 -100</button>
+    <button class="ghostbtn wide" id="parClear">清除存档（重新开始）</button>
+    <div class="rowline">答题只用三年级模板题（九九乘法/加减法/语文词语/英语单词），答对加成、答错不惩罚。</div>`);
+  $("parQuiz").onclick=()=>{S.device.quiz=!S.device.quiz;save();showParent()};
+  $("parCoins").onclick=()=>{S.shared.coins+=100;refreshHUD();save();toast("家长设置",["金币 +100"])};
+  $("parCoins2").onclick=()=>{S.shared.coins=Math.max(0,S.shared.coins-100);refreshHUD();save();toast("家长设置",["金币 -100"])};
+  $("parClear").onclick=()=>{localStorage.removeItem(SAVE_KEY);closePanel();begin(true)};
+}
+/* ---------- 底部导航 ---------- */
+const NAV=[["walk","出行"],["bag","背包"],["phone","手机"],["growth","成长"],["sleep","休息"],["more","更多"]];
+$("nav").innerHTML=NAV.map(([k,n])=>
+  `<button class="navbtn" data-nav="${k}">${svgIcon(k)}${n}${k==="phone"?'<span id="phoneBadge"></span>':""}</button>`).join("");
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.nav;
+  document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("on",x===b));
+  if(k==="walk")openMap();
+  else if(k==="bag")showBag();
+  else if(k==="phone")showPhone();
+  else if(k==="growth")showGrowth();
+  else if(k==="sleep")showRest();
+  else if(k==="more")showMore();
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
+$("cancelNav").onclick=cancelNav;
+/* 父子靠近互动 */
+let interactCd=0;
+$("interactBtn").onclick=()=>{
+  if(interactCd>0)return;interactCd=20;
+  const acts=[["击掌！✋",{closeness:2,mood:5}],["聊聊今天的事",{closeness:2,mood:4,skill:{social:4}}],
+    ["比谁跑得快",{closeness:3,mood:6,stamina:-6,skill:{sport:5}}]];
+  const a=acts[Math.floor(Math.random()*acts.length)];
+  applyEffects(a[1],"父子互动 · "+a[0]);
+};
+
+/* ---------- 介绍卡 → 室内 ---------- */
+/* introLoc/introDismissed/insideLoc 在引擎段声明 */
 function showIntro(loc,force){
   introLoc=loc;
-  $("introName").textContent=loc.name;
-  $("introText").textContent=loc.intro;
+  $("introName").textContent=loc.glyph+" "+loc.name;
+  $("introText").textContent=DISTRICTS[loc.district].name+" · "+loc.cat+" — "+loc.intro;
   $("introCard").style.display="block";
 }
 function hideIntro(){introLoc=null;$("introCard").style.display="none"}
 $("introClose").onclick=()=>{if(introLoc)introDismissed=introLoc.id;hideIntro()};
 $("introEnter").onclick=()=>{if(introLoc)enterInterior(introLoc)};
-
 let dlgState=null;
 function enterInterior(loc){
   insideLoc=loc;hideIntro();
+  S.shared.stats.visits[loc.id]=(S.shared.stats.visits[loc.id]||0)+1;
+  checkQuest();checkAchievements();save();
   $("intName").textContent=loc.name;
   $("interiorModal").classList.add("open");
   drawInterior(loc);
@@ -1146,49 +1934,51 @@ function leaveInterior(){
 }
 $("intLeave").onclick=leaveInterior;
 $("intClose").onclick=leaveInterior;
-
 function drawInterior(loc){
   const c=$("intCanvas"),x=c.getContext("2d"),W=c.width,H=c.height;
-  const palettes={home:["#e8d3ae","#c9a06b"],school:["#d8e2d8","#8aa88c"],park:["#b8dcb0","#6f9a52"],
-    shop:["#f0dcba","#c98a54"],library:["#d8cdb2","#8a7a5c"],ball:["#f2c49b","#c47a4a"]};
-  const [wall,floor]=palettes[loc.id]||palettes.home;
+  const palettes={"学习":["#d8e2d8","#8aa88c"],"生活":["#e8d3ae","#c9a06b"],
+    "休闲":["#b8dcb0","#6f9a52"],"购物":["#f0dcba","#c98a54"],"生计":["#d8cdb2","#8a7a5c"]};
+  const [wall,floor]=palettes[loc.cat]||palettes["生活"];
   x.fillStyle=wall;x.fillRect(0,0,W,H*.68);
   x.fillStyle=floor;x.fillRect(0,H*.68,W,H*.32);
   x.strokeStyle="rgba(90,58,34,.35)";x.lineWidth=3;
   for(let i=0;i<7;i++){x.beginPath();x.moveTo(i*W/6,H);x.lineTo(W/2+(i*W/6-W/2)*.55,H*.68);x.stroke()}
-  // 窗户暖光
   [W*.16,W*.8].forEach(wx=>{
-    x.fillStyle="#F2C66D";x.fillRect(wx-52,52,104,128);
+    x.fillStyle=S.minutes>18*60?"#2E4A63":"#F2C66D";x.fillRect(wx-52,52,104,128);
     x.strokeStyle="#7a5a3a";x.lineWidth=6;x.strokeRect(wx-52,52,104,128);
     x.beginPath();x.moveTo(wx,52);x.lineTo(wx,180);x.moveTo(wx-52,116);x.lineTo(wx+52,116);x.stroke();});
-  // 家具剪影（按地点）
   x.fillStyle="rgba(90,58,34,.85)";
-  if(loc.id==="library"||loc.id==="school"){
+  if(loc.cat==="学习"){
     for(let s=0;s<3;s++){const sx=W*.34+s*118;x.fillRect(sx,70,96,220);
       for(let r=0;r<4;r++)for(let b=0;b<5;b++){
         x.fillStyle=["#B33A32","#2E6B6B","#D9A84E","#5E8F4E","#7a5a8c"][(s+r+b)%5];
         x.fillRect(sx+8+b*17,84+r*52,13,38)}x.fillStyle="rgba(90,58,34,.85)"}
-  }else if(loc.id==="shop"){
+  }else if(loc.cat==="购物"){
     x.fillRect(W*.3,H*.52,W*.4,16);x.fillRect(W*.32,H*.52,14,H*.2);x.fillRect(W*.66,H*.52,14,H*.2);
     for(let i=0;i<6;i++){x.fillStyle=["#e8a85c","#c47a3a","#F2C66D"][i%3];
       x.beginPath();x.ellipse(W*.36+i*52,H*.5,22,13,0,Math.PI,0);x.fill()}
-  }else if(loc.id==="home"){
+  }else if(loc.cat==="生计"){
+    x.fillRect(W*.32,H*.5,W*.36,14);
+    for(let i=0;i<4;i++){x.fillStyle=["#8c6238","#B33A32","#5a7a8c","#7A9A3E"][i];
+      x.fillRect(W*.36+i*72,H*.5-44,52,44)}
+  }else if(loc.id==="ball"||loc.id==="pool"){
+    x.strokeStyle="#F0E6D2";x.lineWidth=5;x.beginPath();x.ellipse(W/2,H*.82,150,34,0,0,7);x.stroke();
+  }else if(loc.cat==="休闲"){
+    x.fillStyle="#5E8F4E";[W*.3,W*.68].forEach(px=>{x.beginPath();x.arc(px,120,72,0,7);x.fill()});
+    x.strokeStyle="#6a4a2e";x.lineWidth=12;x.beginPath();
+    x.moveTo(W*.3,300);x.lineTo(W*.3,170);x.moveTo(W*.68,300);x.lineTo(W*.68,170);x.stroke();
+  }else{
     x.fillStyle="#8c5a6a";roundRect(x,W*.34,H*.56,W*.32,64,16);x.fill();
     x.fillStyle="#a86a7c";roundRect(x,W*.34,H*.5,W*.32,34,14);x.fill();
-  }else if(loc.id==="ball"){
-    x.strokeStyle="#F0E6D2";x.lineWidth=5;x.beginPath();x.ellipse(W/2,H*.82,150,34,0,0,7);x.stroke();
-    x.strokeStyle="#3a4a50";x.lineWidth=8;x.beginPath();x.moveTo(W*.78,H*.68);x.lineTo(W*.78,90);x.stroke();
-    x.fillStyle="#F0E6D2";x.fillRect(W*.78-42,44,84,56);x.strokeStyle="#B33A32";x.strokeRect(W*.78-42,44,84,56);
-  }else{ // park
-    x.fillStyle="#5E8F4E";[W*.3,W*.68].forEach(px=>{x.beginPath();x.arc(px,120,72,0,7);x.fill()});
-    x.strokeStyle="#6a4a2e";x.lineWidth=12;x.beginPath();x.moveTo(W*.3,300);x.lineTo(W*.3,170);
-    x.moveTo(W*.68,300);x.lineTo(W*.68,170);x.stroke();
   }
-  // NPC + 玩家小人（图集精灵）
   drawSprite(x,loc.npc+"_down_0",W*.62,H*.9,1.55,false);
   drawSprite(x,S.active+"_down_0",W*.38,H*.92,1.55,false);
+  const other=S.active==="dad"?"son":"dad";
+  const op=S.chars[other],p=S.chars[S.active];
+  if(Math.hypot(op.col-p.col,op.row-p.row)<6)
+    drawSprite(x,other+"_down_0",W*.5,H*.94,1.4,false);
 }
-/* 对话运行器（dialogue-systems 自定义 JSON runner） */
+/* 对话运行器 */
 function startDialogue(npcId){
   dlgState={npc:npcId,node:DIALOGUES[npcId].start,vars:{favor:S.shared.favor[npcId]||0}};
   renderDialogue();
@@ -1198,25 +1988,22 @@ function renderDialogue(){
   const npc=NPCS[dlgState.npc];
   $("dlgAvatar").textContent=npc.name[0];
   $("dlgAvatar").style.background=npc.shirt;
-  $("dlgName").textContent=npc.name+(S.shared.favor[dlgState.npc]?` · 好感 ${S.shared.favor[dlgState.npc]}`:"");
+  const fav=S.shared.favor[dlgState.npc]||0;
+  $("dlgName").textContent=npc.name+(fav?` · 好感 ${fav}${"❤".repeat(Math.min(5,Math.ceil(fav/3)))}`:"");
   const ch=$("dlgChoices");
   if(node.end){$("dlgText").textContent="（聊完了，看看有什么能做的吧）";ch.style.display="none";return}
   $("dlgText").textContent=LINES[dlgState.npc][node.line]||"";
+  ch.style.display="flex";ch.innerHTML="";
   if(node.choices){
-    ch.style.display="flex";ch.innerHTML="";
     node.choices.forEach(c=>{
       const b=document.createElement("button");b.className="ghostbtn";b.textContent=c.text;
       b.onclick=()=>{
-        if(c.set&&c.set.favor){ // 成本/收益在选择上结算
-          S.shared.favor[dlgState.npc]=(S.shared.favor[dlgState.npc]||0)+1;
-          applyEffects({time_min:10,mood:2},"聊聊天");
-        }
+        if(c.set&&c.set.favor)applyEffects({time_min:10,mood:2,favor:1},"聊聊天",{npc:dlgState.npc});
         dlgState.node=c.to;renderDialogue();save();
       };
       ch.appendChild(b);
     });
   }else{
-    ch.style.display="flex";ch.innerHTML="";
     const b=document.createElement("button");b.className="ghostbtn";b.textContent="继续";
     b.onclick=()=>{dlgState.node=node.next;renderDialogue()};
     ch.appendChild(b);
@@ -1224,64 +2011,119 @@ function renderDialogue(){
 }
 $("dlgBar").onclick=()=>{if(dlgState&&DIALOGUES[dlgState.npc].nodes[dlgState.node].next){
   dlgState.node=DIALOGUES[dlgState.npc].nodes[dlgState.node].next;renderDialogue()}};
-
 function renderActions(loc){
   const list=Object.values(ACTIONS).filter(a=>a.loc===loc.id);
   $("actionList").innerHTML="";
   list.forEach(a=>{
     const canWho=a.who.includes(S.active);
     const costCoins=a.effects.coins<0?-a.effects.coins:0;
-    const dis=!canWho||S.shared.coins<costCoins||S.chars[S.active].stamina<20&&a.effects.stamina<-10;
+    const dis=!canWho||S.shared.coins<costCoins||
+      (S.chars[S.active].stamina<15&&a.effects.stamina<-10);
     const b=document.createElement("button");b.className="act";b.disabled=dis;
     const eff=a.effects;
+    const gains=Object.entries(eff).filter(([k,v])=>
+      ["coins","mood","stamina","satiety","health","closeness"].includes(k)&&v>0)
+      .map(([k,v])=>({coins:"🪙",mood:"😊",stamina:"⚡",satiety:"🍚",health:"❤",closeness:"💛"}[k]+"+"+v)).join(" ");
     b.innerHTML=`<span class="ic">${svgIcon(a.icon)}</span>
-      <span><div class="nm">${a.name}</div><div class="ds">${canWho?"":"只有"+(a.who[0]==="dad"?"爸爸":"铭阳")+"能做"}</div></span>
+      <span><div class="nm">${a.name}${a.quiz&&S.device.quiz?" 📝":""}</div>
+      <div class="ds">${canWho?gains:"只有"+(a.who[0]==="dad"?"爸爸":"铭阳")+"能做"}</div></span>
       <span class="meta">${eff.time_min}分钟<br>${eff.coins?`<span class="price">${eff.coins>0?"+":""}${eff.coins}金币</span>`:""}</span>`;
     b.onclick=()=>doAction(a);
     $("actionList").appendChild(b);
   });
 }
 function doAction(a){
-  if(a.quiz_bonus){startQuiz(a);return}
-  applyEffects(a.effects,a.name);
-  if(insideLoc)renderActions(insideLoc);
+  if(a.quiz&&S.device.quiz){startQuiz(a);return}
+  finishAction(a,{});
 }
-/* 答题加成（life-sim：答对加成、答错不扣、绿红反馈） */
+function finishAction(a,extra){
+  const eff={...a.effects,...extra};
+  if(S.world.weather==="rain"&&insideLoc&&insideLoc.open&&eff.stamina<0)
+    eff.stamina-=5; // 雨天户外更费体力
+  applyEffects(eff,a.name,{npc:insideLoc?insideLoc.npc:null});
+  if(insideLoc)renderActions(insideLoc);
+  if(Math.random()<.18)setTimeout(()=>triggerEvent(),900); // 行动后可能触发事件
+}
+/* 答题（三年级模板题：九九/加减/语文/英语，答对加成答错不扣，绿红反馈） */
+const QUIZ_BANK={
+ chinese:[
+  ["「桂花开了，香得很」中「香」的反义词是？","臭",["甜","辣","酸"]],
+  ["下面哪个是描写春天的词？","春暖花开",["冰天雪地","烈日炎炎","秋高气爽"]],
+  ["「他跑得像风一样快」用了什么修辞？","比喻",["夸张","排比","拟人"]],
+  ["「目」字加一笔可以变成？","日",["月","山","水"]],
+  ["古诗「停车坐爱枫林晚」的下一句是？","霜叶红于二月花",["白日依山尽","春眠不觉晓","举头望明月"]]],
+ english:[
+  ["apple 是什么意思？","苹果",["香蕉","橙子","葡萄"]],
+  ["「谢谢」用英语怎么说？","Thank you",["Hello","Goodbye","Sorry"]],
+  ["cat 是什么动物？","猫",["狗","鸟","鱼"]],
+  ["red 是什么颜色？","红色",["蓝色","绿色","黄色"]],
+  ["book 是什么？","书",["笔","桌子","书包"]]]
+};
+function makeQuiz(kind){
+  if(kind==="chinese"||kind==="english"){
+    const q=QUIZ_BANK[kind][Math.floor(Math.random()*QUIZ_BANK[kind].length)];
+    return {q:q[0],ans:q[1],opts:[q[1],...q[2]].sort(()=>Math.random()-.5)};
+  }
+  if(Math.random()<.6){const x=3+Math.floor(Math.random()*7),y=3+Math.floor(Math.random()*7);
+    const ans=x*y;return {q:`${x} × ${y} = ?`,ans:String(ans),
+      opts:[ans,ans+x,ans-y,ans+10].map(String).sort(()=>Math.random()-.5)}}
+  const x=24+Math.floor(Math.random()*60),y=13+Math.floor(Math.random()*40);
+  if(Math.random()<.5){const ans=x+y;return {q:`${x} + ${y} = ?`,ans:String(ans),
+    opts:[ans,ans+10,ans-9,ans+1].map(String).sort(()=>Math.random()-.5)}}
+  const ans=x-y;return {q:`${x} - ${y} = ?`,ans:String(ans),
+    opts:[ans,ans+10,ans-10,ans+2].map(String).sort(()=>Math.random()-.5)};
+}
 function startQuiz(a){
-  const x=3+Math.floor(Math.random()*7),y=3+Math.floor(Math.random()*7),ans=x*y;
-  $("dlgName").textContent="李老师 · 小测验";
-  $("dlgText").textContent=`${x} × ${y} = ?`;
-  const opts=[ans,ans+x,ans-y,ans+10].sort(()=>Math.random()-.5);
+  const quiz=makeQuiz(a.quiz===true?"math":a.quiz);
+  $("dlgName").textContent=(insideLoc?NPCS[insideLoc.npc].name:"老师")+" · 小测验 📝";
+  $("dlgText").textContent=quiz.q;
   const ch=$("dlgChoices");ch.style.display="flex";ch.innerHTML="";
-  opts.forEach(o=>{
+  quiz.opts.forEach(o=>{
     const b=document.createElement("button");b.className="ghostbtn";b.textContent=o;
     b.onclick=()=>{
       [...ch.children].forEach(btn=>{
-        if(+btn.textContent===ans){btn.style.background="#3f7a3a";btn.style.color="#fff"}
+        if(btn.textContent===quiz.ans){btn.style.background="#3f7a3a";btn.style.color="#fff"}
         else if(btn===b){btn.style.background="#a03a32";btn.style.color="#fff"}
         else btn.style.opacity=".45";
         btn.disabled=true;});
       setTimeout(()=>{
-        const eff={...a.effects};
-        if(o===ans&&a.quiz_bonus)eff.coins=(eff.coins||0)+a.quiz_bonus.coins;
-        applyEffects(eff,o===ans?"答对啦！":"没关系，记住答案");
-        if(insideLoc){startDialogue(insideLoc.npc);renderActions(insideLoc)}
-      },1200);
+        const extra=o===quiz.ans?{coins:(a.effects.coins||0)+15}:{};
+        finishAction(a,extra);
+        if(insideLoc)startDialogue(insideLoc.npc);
+      },1300);
     };
     ch.appendChild(b);
   });
 }
+/* ---------- 随机街头事件 ---------- */
+let eventOpen=false;
+function triggerEvent(forceId){
+  if(eventOpen||document.querySelector(".modal.open"))return false;
+  const ev=forceId?EVENTS.find(e=>e.id===forceId):EVENTS[Math.floor(Math.random()*EVENTS.length)];
+  if(!ev)return false;
+  eventOpen=true;
+  $("eventTitle").textContent="✨ "+ev.title;
+  $("eventText").textContent=ev.text;
+  const box=$("eventChoices");box.innerHTML="";
+  ev.choices.forEach(c=>{
+    const b=document.createElement("button");b.className="bigbtn wide";b.textContent=c.text;
+    b.onclick=()=>{
+      $("eventModal").classList.remove("open");eventOpen=false;
+      applyEffects(c.effects,ev.title);
+    };
+    box.appendChild(b);
+  });
+  $("eventModal").classList.add("open");
+  return true;
+}
 
-/* 地图面板（截图结构：区域页签/分类筛选/街道图-列表/距离条/详情）
-   俯视街道网格 Canvas + 小圆图标+名称，内容为父子小镇自己的 */
-const LOC_CATS={home:"生活",school:"学习",park:"休闲",shop:"购物",library:"学习",ball:"休闲"};
-const LOC_GLYPH={home:"⌂",school:"✎",park:"♣",shop:"⚖",library:"▦",ball:"◎"};
-const CAT_COLORS={"学习":"#2E7A8C","生活":"#3E8C6B","休闲":"#7A9A3E","购物":"#C47A2E"};
-const MAP_CATS=["全部","学习","生活","休闲","购物"];
+/* ---------- 地图面板（三区页签真切换/分类/街道图/距离条/详情） ---------- */
+const CAT_COLORS={"学习":"#2E7A8C","生活":"#3E8C6B","休闲":"#7A9A3E","购物":"#C47A2E","生计":"#8C5A3A"};
+const MAP_CATS=["全部","学习","生活","休闲","购物","生计"];
 let mapSel=null,mapRoute=null;
-const mapState={cat:"全部",view:"street",search:"",landmarks:true,distM:0,mins:0};
+const mapState={cat:"全部",view:"street",search:"",landmarks:true,distM:0,mins:0,region:"town"};
 function locVisible(L){
-  if(mapState.cat!=="全部"&&LOC_CATS[L.id]!==mapState.cat)return false;
+  if(mapState.cat!=="全部"&&L.cat!==mapState.cat)return false;
   if(mapState.search&&!L.name.includes(mapState.search))return false;
   return true;
 }
@@ -1293,8 +2135,8 @@ function routeInfo(loc){
     tiles=0;for(let i=1;i<mapRoute.length;i++)
       tiles+=Math.hypot(mapRoute[i][0]-mapRoute[i-1][0],mapRoute[i][1]-mapRoute[i-1][1]);
   }else{mapRoute=null;tiles=Math.hypot(p.col-loc.door.col,p.row-loc.door.row)}
-  mapState.distM=Math.max(10,Math.round(tiles*18));       // 1格≈18米
-  mapState.mins=Math.max(1,Math.round(mapState.distM/86)); // 步行约86米/分
+  mapState.distM=Math.max(10,Math.round(tiles*18));
+  mapState.mins=Math.max(1,Math.round(mapState.distM/86));
   return {distM:mapState.distM,mins:mapState.mins};
 }
 function nearestLoc(){
@@ -1303,11 +2145,19 @@ function nearestLoc(){
     if(d<bd){bd=d;best=L}});
   return best;
 }
-/* 俯视街道图变换：世界格 → 地图画布 */
+/* 街道图变换：按当前区域裁剪视野（区域页签切换=换视野） */
 function streetTransform(w,h){
-  const pad=26,s=Math.min((w-pad*2)/MAP_W,(h-pad*2)/MAP_H);
-  const ox=(w-MAP_W*s)/2,oy=(h-MAP_H*s)/2;
-  return {s,ox,oy,pt:(c,r)=>[ox+c*s,oy+r*s]};
+  // 按宽度放大（图标够大够密），纵向平移到选中地点
+  const d=DISTRICTS[mapState.region];
+  const c0=d.cols[0]-2,c1=d.cols[1]+2;
+  const pad=14,s=(w-pad*2)/(c1-c0);
+  const sel=mapSel?LOC_BY_ID[mapSel]:null;
+  const centerRow=sel?sel.row+sel.d/2:(d.rows[0]+d.rows[1])/2;
+  const viewRows=h/s;
+  let r0=centerRow-viewRows/2;
+  r0=Math.max(d.rows[0]-3,Math.min(d.rows[1]+3-viewRows,r0));
+  const ox=pad,oy=0;
+  return {s,ox,oy,c0,r0,pt:(c,r)=>[ox+(c-c0)*s,oy+(r-r0)*s]};
 }
 function drawStreetMap(){
   const cv=$("mapCanvas"),stage=$("mapStage");
@@ -1316,81 +2166,78 @@ function drawStreetMap(){
   const x=cv.getContext("2d"),W=cv.width,H=cv.height;
   const tf=streetTransform(W,H),s=tf.s;
   x.fillStyle="#1d3632";x.fillRect(0,0,W,H);
-  const tileCols=["#33523f","#2b3a40","#5a6a66","#6a6248","#9a5f3a","#3d5c3a","#2e5a6e"];
-  for(let r=0;r<MAP_H;r++)for(let c=0;c<MAP_W;c++){
+  const tileCols=["#33523f","#2b3a40","#5a6a66","#6a6248","#9a5f3a","#3d5c3a","#2e5a6e","#8a6a48","#7a7264","#2f4a38","#b8a878","#6a5a34","#3a5c34"];
+  const d=DISTRICTS[mapState.region];
+  for(let r=Math.max(0,d.rows[0]-3);r<Math.min(MAP_H,d.rows[1]+3);r++)
+  for(let c=Math.max(0,d.cols[0]-3);c<Math.min(MAP_W,d.cols[1]+3);c++){
     const t=MAP.layers.ground[r*MAP_W+c],[px,py]=tf.pt(c,r);
     x.fillStyle=tileCols[t];x.fillRect(px,py,s+.6,s+.6);
   }
-  // 街区色块描边
-  x.strokeStyle="rgba(10,30,34,.55)";x.lineWidth=1.4;
-  [[3,4,18,9],[25,4,17,9],[3,20,18,11],[25,20,17,11]].forEach(([c,r,w,d])=>{
-    const [px,py]=tf.pt(c,r);x.strokeRect(px,py,w*s,d*s)});
-  // 道路虚线（横街+竖街）
+  // 街区填充：树点+沿街小楼块（地图密度）
+  for(let r=Math.max(0,Math.floor(tf.r0));r<Math.min(MAP_H,tf.r0+H/s);r++)
+  for(let c=Math.max(0,d.cols[0]-3);c<Math.min(MAP_W,d.cols[1]+3);c++){
+    const t=MAP.layers.ground[r*MAP_W+c];
+    if(t!==0&&t!==9&&t!==12)continue;
+    const hsh=((c*374761393+r*668265263)>>>0)%100/100;
+    const [px,py]=tf.pt(c+.5,r+.5);
+    if(hsh>.62){x.fillStyle="rgba(90,140,80,.75)";
+      x.beginPath();x.arc(px,py,s*.34,0,7);x.fill()}
+    else if(hsh<.10){x.fillStyle="rgba(160,135,105,.5)";
+      x.fillRect(px-s*.42,py-s*.42,s*.84,s*.84)}
+  }
+  // 道路虚线
   x.strokeStyle="rgba(240,230,210,.8)";x.lineWidth=2.2;x.setLineDash([11,9]);
-  let [x1,y1]=tf.pt(0,16.5),[x2,y2]=tf.pt(MAP_W,16.5);
-  x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
-  [x1,y1]=tf.pt(23,0);[x2,y2]=tf.pt(23,MAP_H);
-  x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();
-  x.setLineDash([]);
-  // 黄边线
-  x.strokeStyle="#D9B84A";x.lineWidth=2;
-  [14.05,18.95].forEach(rr=>{const [ax,ay]=tf.pt(0,rr),[bx,by]=tf.pt(MAP_W,rr);
+  ROADS_H.forEach(rc=>{const [ax,ay]=tf.pt(d.cols[0]-3,rc+.5),[bx,by]=tf.pt(d.cols[1]+3,rc+.5);
     x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke()});
-  // 斑马线（十字路口）
-  x.fillStyle="rgba(240,230,210,.85)";
-  for(let i=0;i<5;i++){const [px,py]=tf.pt(21.2+i*.72,14.3);x.fillRect(px,py,s*.42,s*.62);
-    const [qx,qy]=tf.pt(21.2+i*.72,18.1);x.fillRect(qx,qy,s*.42,s*.62)}
-  // 河道（南侧）
-  const [rx,ry]=tf.pt(0,33.2);
-  x.fillStyle="#24586e";x.fillRect(0,ry,W,H-ry);
-  x.strokeStyle="rgba(160,220,240,.5)";x.lineWidth=1.6;
-  for(let i=0;i<4;i++){x.beginPath();
-    for(let px=0;px<=W;px+=24)x.lineTo(px,ry+12+i*16+Math.sin(px/46+i)*3);x.stroke()}
-  x.fillStyle="rgba(190,230,240,.85)";x.font="600 15px sans-serif";x.textAlign="center";
-  x.fillText("小 河",W*.72,ry+34);
-  // 建筑占地块
-  LOCATIONS.forEach(L=>{
+  ROADS_V.forEach(cc=>{if(cc<d.cols[0]-3||cc>d.cols[1]+3)return;
+    const [ax,ay]=tf.pt(cc+.5,d.rows[0]-3),[bx,by]=tf.pt(cc+.5,d.rows[1]+3);
+    x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke()});
+  x.setLineDash([]);
+  // 河名
+  if(mapState.region==="river"){
+    const [rx,ry]=tf.pt(57.5,34);
+    x.save();x.translate(rx,ry);x.rotate(Math.PI/2);
+    x.fillStyle="rgba(190,230,240,.9)";x.font="600 17px sans-serif";x.textAlign="center";
+    x.fillText("小 河 · 桥在三条大路上",0,0);x.restore();
+  }
+  LOCATIONS.forEach(L=>{if(L.district!==mapState.region)return;
     const [px,py]=tf.pt(L.col,L.row);
     x.fillStyle=locVisible(L)?"rgba(201,160,107,.85)":"rgba(120,120,110,.35)";
     x.fillRect(px+2,py+2,L.w*s-4,L.d*s-4);
     x.strokeStyle="rgba(60,40,24,.6)";x.lineWidth=1.4;
     x.strokeRect(px+2,py+2,L.w*s-4,L.d*s-4);
   });
-  DECO_BUILDINGS.forEach(b=>{const [px,py]=tf.pt(b.col,b.row);
-    x.fillStyle="rgba(150,130,105,.5)";x.fillRect(px+2,py+2,b.w*s-4,b.d*s-4)});
-  // 路线金色虚线
   if(mapRoute&&mapRoute.length){
     x.strokeStyle="#E8C98A";x.lineWidth=4;x.setLineDash([10,7]);
     x.shadowColor="rgba(217,168,78,.8)";x.shadowBlur=6;x.beginPath();
     mapRoute.forEach(([c,r],i)=>{const [px,py]=tf.pt(c,r);i?x.lineTo(px,py):x.moveTo(px,py)});
     x.stroke();x.setLineDash([]);x.shadowBlur=0;
   }
-  // 地点小圆图标+名称
   LOCATIONS.forEach(L=>{
+    if(L.district!==mapState.region&&mapSel!==L.id)return;
     if(!mapState.landmarks&&mapSel!==L.id)return;
     const vis=locVisible(L);
     const [px,py]=tf.pt(L.col+L.w/2,L.row+L.d/2);
     x.save();x.globalAlpha=vis?1:.16;
-    if(mapSel===L.id){ // 选中金色图钉
+    if(mapSel===L.id){
       x.fillStyle="#F0A84E";x.beginPath();
       x.moveTo(px,py-8);x.lineTo(px-10,py-30);x.arc(px,py-32,11,Math.PI*.9,Math.PI*.1,true);
       x.closePath();x.fill();
       x.fillStyle="#10282C";x.beginPath();x.arc(px,py-32,4.6,0,7);x.fill();
     }
-    x.fillStyle=CAT_COLORS[LOC_CATS[L.id]];
-    x.beginPath();x.arc(px,py,16,0,7);x.fill();
+    x.fillStyle=CAT_COLORS[L.cat];
+    x.beginPath();x.arc(px,py,19,0,7);x.fill();
     x.strokeStyle=mapSel===L.id?"#E8C98A":"rgba(243,229,195,.85)";
     x.lineWidth=mapSel===L.id?3:2;x.stroke();
     x.fillStyle="#F3E5C3";x.font="700 17px sans-serif";x.textAlign="center";
-    x.fillText(LOC_GLYPH[L.id]||"⌂",px,py+6);
-    x.font="700 16px sans-serif";x.textAlign="center";
+    x.fillText(L.glyph,px,py+6);
+    x.font="700 18px sans-serif";
     x.strokeStyle="rgba(8,24,26,.9)";x.lineWidth=4;
-    x.strokeText(L.name,px,py+34);
+    x.strokeText(L.name,px,py+38);
     x.fillStyle=mapSel===L.id?"#E8C98A":"#F3E5C3";
-    x.fillText(L.name,px,py+34);
+    x.fillText(L.name,px,py+38);
     x.restore();
   });
-  // 父子位置标记
   Object.entries(S.chars).forEach(([id,p])=>{
     const [px,py]=tf.pt(p.col,p.row);
     x.fillStyle=id==="dad"?"#4ec9c0":"#F0A84E";
@@ -1398,12 +2245,9 @@ function drawStreetMap(){
     x.strokeStyle="#fff";x.lineWidth=2.4;x.stroke();
     x.fillStyle="#10282C";x.font="700 11px sans-serif";x.textAlign="center";
     x.fillText(id==="dad"?"爸":"铭",px,py+4);
-    if(id===S.active){
-      x.strokeStyle="rgba(232,201,138,.9)";x.lineWidth=2;
-      x.beginPath();x.arc(px,py,16,0,7);x.stroke();
-    }
+    if(id===S.active){x.strokeStyle="rgba(232,201,138,.9)";x.lineWidth=2;
+      x.beginPath();x.arc(px,py,16,0,7);x.stroke()}
   });
-  // 指北
   x.fillStyle="rgba(10,30,34,.85)";x.beginPath();x.arc(30,30,17,0,7);x.fill();
   x.strokeStyle="rgba(217,168,78,.6)";x.stroke();
   x.fillStyle="#E8C98A";x.font="700 13px sans-serif";x.textAlign="center";
@@ -1411,24 +2255,24 @@ function drawStreetMap(){
 }
 function renderMapList(){
   const list=$("mapList");list.innerHTML="";
-  LOCATIONS.filter(locVisible).forEach(L=>{
+  LOCATIONS.filter(L=>L.district===mapState.region&&locVisible(L)).forEach(L=>{
     const info=routeInfo(L);
     const b=document.createElement("button");
     b.className="map-row"+(mapSel===L.id?" sel":"");
-    b.innerHTML=`<span class="ic" style="background:${CAT_COLORS[LOC_CATS[L.id]]}">${svgIcon(L.icon)}</span>
-      <span><div class="nm">${L.name}</div><div class="ct">小镇 · ${LOC_CATS[L.id]}</div></span>
+    b.innerHTML=`<span class="ic" style="background:${CAT_COLORS[L.cat]}">${svgIcon(L.icon)}</span>
+      <span><div class="nm">${L.name}</div><div class="ct">${DISTRICTS[L.district].name} · ${L.cat}</div></span>
       <span class="ds">${info.distM}米 · ${info.mins}分</span>`;
     b.onclick=()=>selectMapLoc(L.id);
     list.appendChild(b);
   });
-  if(!list.children.length)list.innerHTML='<div style="padding:14px;font-size:13px;opacity:.8">没有符合的地点</div>';
-  if(mapSel)routeInfo(LOCATIONS.find(l=>l.id===mapSel)); // 恢复选中路线
+  if(!list.children.length)list.innerHTML='<div style="padding:14px;font-size:13px;opacity:.8">这个区域没有符合的地点</div>';
+  if(mapSel)routeInfo(LOC_BY_ID[mapSel]);
 }
 function selectMapLoc(id){
-  const loc=LOCATIONS.find(l=>l.id===id);if(!loc)return;
+  const loc=LOC_BY_ID[id];if(!loc)return;
   mapSel=id;
   const info=routeInfo(loc);
-  $("mapDetailCat").textContent=`小镇 · ${LOC_CATS[loc.id]}`;
+  $("mapDetailCat").textContent=`${DISTRICTS[loc.district].name} · ${loc.cat}`;
   $("mapDetailName").textContent=loc.name;
   $("mapDetailIntro").textContent=loc.intro;
   $("mapEventBtn").textContent=`💬 ${NPCS[loc.npc].name}：「${LINES[loc.npc].greet}」`;
@@ -1438,29 +2282,36 @@ function selectMapLoc(id){
   drawStreetMap();
   if(mapState.view==="list")renderMapList();
 }
+function setMapRegion(region){
+  mapState.region=region;
+  document.querySelectorAll("#mapRegions button").forEach(b=>
+    b.classList.toggle("on",b.dataset.region===region));
+  const first=LOCATIONS.find(L=>L.district===region&&locVisible(L))||
+              LOCATIONS.find(L=>L.district===region);
+  if(first)selectMapLoc(first.id);else drawStreetMap();
+}
 function refreshMapHead(){
-  const near=nearestLoc();
+  const near=nearestLoc(),p=S.chars[S.active];
   const hh=String(Math.floor(S.minutes/60)).padStart(2,"0"),
         mm=String(S.minutes%60).padStart(2,"0");
-  $("mapCrumb").textContent=`小镇 · ${near.name}附近　${hh}:${mm}　·　🪙${S.shared.coins}`;
+  $("mapCrumb").textContent=`${DISTRICTS[districtAt(p.col)].name} · ${near.name}附近　${hh}:${mm}　·　🪙${S.shared.coins}`;
 }
-function openMap(){
+function openMap(){$("toast").style.display="none";
   $("mapModal").classList.add("open");
   refreshMapHead();
-  selectMapLoc(mapSel&&LOCATIONS.some(l=>l.id===mapSel)?mapSel:nearestLoc().id);
+  mapState.region=districtAt(S.chars[S.active].col);
+  document.querySelectorAll("#mapRegions button").forEach(b=>
+    b.classList.toggle("on",b.dataset.region===mapState.region));
+  selectMapLoc(mapSel&&LOC_BY_ID[mapSel]?mapSel:nearestLoc().id);
 }
-/* 页签/分类/切换/工具 */
-document.querySelectorAll("#mapRegions button").forEach(b=>b.onclick=()=>{
-  if(b.dataset.region!=="town"){toast("还没解锁",["这片区域以后扩图再开放"]);return}
-});
+document.querySelectorAll("#mapRegions button").forEach(b=>b.onclick=()=>setMapRegion(b.dataset.region));
 $("mapCats").innerHTML=MAP_CATS.map(c=>
   `<button data-cat="${c}" class="${c==="全部"?"on":""}">${c}</button>`).join("");
 document.querySelectorAll("#mapCats button").forEach(b=>b.onclick=()=>{
   mapState.cat=b.dataset.cat;
-  document.querySelectorAll("#mapCats button").forEach(x=>
-    x.classList.toggle("on",x===b));
-  const first=LOCATIONS.find(locVisible);
-  if(first&&!locVisible(LOCATIONS.find(l=>l.id===mapSel)))selectMapLoc(first.id);
+  document.querySelectorAll("#mapCats button").forEach(x=>x.classList.toggle("on",x===b));
+  const first=LOCATIONS.find(L=>L.district===mapState.region&&locVisible(L));
+  if(first&&!locVisible(LOC_BY_ID[mapSel]))selectMapLoc(first.id);
   else{drawStreetMap();if(mapState.view==="list")renderMapList()}
 });
 function setMapView(v){
@@ -1486,18 +2337,21 @@ $("mapSearchBtn").onclick=()=>{
 $("mapSearch").addEventListener("input",e=>{
   mapState.search=e.target.value.trim();
   const first=LOCATIONS.find(locVisible);
-  if(first)selectMapLoc(first.id);
+  if(first){mapState.region=first.district;
+    document.querySelectorAll("#mapRegions button").forEach(b=>
+      b.classList.toggle("on",b.dataset.region===mapState.region));
+    selectMapLoc(first.id)}
   else{drawStreetMap();if(mapState.view==="list")renderMapList()}
 });
-$("mapLocate").onclick=()=>{selectMapLoc(nearestLoc().id);
-  toast("当前位置",[`离${nearestLoc().name}最近`])};
+$("mapLocate").onclick=()=>{const n=nearestLoc();setMapRegion(n.district);selectMapLoc(n.id);
+  toast("当前位置",[`离${n.name}最近`])};
 $("mapAsk").onclick=()=>{
-  const loc=LOCATIONS.find(l=>l.id===mapSel);if(!loc)return;
+  const loc=LOC_BY_ID[mapSel];if(!loc)return;
   toast("问路",[`去${loc.name}约${mapState.distM}米，步行${mapState.mins}分钟`,
-    "点「步行前往」，跟地面金色虚线走"]);
+    loc.district==="river"?"过河走大路上的桥":"点「步行前往」，跟地面金色虚线走"]);
 };
 $("mapEventBtn").onclick=()=>{
-  const loc=LOCATIONS.find(l=>l.id===mapSel);if(!loc)return;
+  const loc=LOC_BY_ID[mapSel];if(!loc)return;
   toast(NPCS[loc.npc].name,[LINES[loc.npc].tip]);
 };
 $("mapCanvas").addEventListener("click",e=>{
@@ -1506,50 +2360,53 @@ $("mapCanvas").addEventListener("click",e=>{
         my=(e.clientY-rect.top)*cv.height/rect.height;
   const tf=streetTransform(cv.width,cv.height);
   let best=null,bd=1e9;
-  LOCATIONS.filter(locVisible).forEach(L=>{
+  LOCATIONS.filter(L=>L.district===mapState.region&&locVisible(L)).forEach(L=>{
     const [px,py]=tf.pt(L.col+L.w/2,L.row+L.d/2);
     const d=Math.hypot(px-mx,py-my);if(d<bd){bd=d;best=L}});
   if(best&&bd<80)selectMapLoc(best.id);
 });
 $("mapGo").onclick=()=>{
-  const loc=LOCATIONS.find(l=>l.id===mapSel);if(!loc)return;
+  const loc=LOC_BY_ID[mapSel];if(!loc)return;
   $("mapModal").classList.remove("open");
   const p=S.chars[S.active];
   if(Math.hypot(p.col-loc.door.col,p.row-loc.door.row)<1.7){showIntro(loc,true);return}
   if(startNav(loc))toast("导航中",[`前往${loc.name}，跟金色虚线走`]);
+  else toast("走不过去",["换个地点试试"]);
 };
-/* 小地图（等距缩略，只图标点+父子标记） */
+/* 小地图（节流绘制，只图标点+父子标记） */
 function drawMinimap(){
   const cv=$("miniCanvas"),x=cv.getContext("2d"),W=cv.width,H=cv.height;
   x.fillStyle="#22454a";x.fillRect(0,0,W,H);
-  const pts=[[0,0],[MAP_W,0],[MAP_W,MAP_H],[0,MAP_H]].map(([c,r])=>g2s(c,r));
-  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
-  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const s=Math.min(W/(maxX-minX),H/(maxY-minY))*.96;
-  const tf=(c,r)=>{const [px,py]=g2s(c,r);
-    return [W/2+(px-(minX+maxX)/2)*s,H/2+(py-(minY+maxY)/2)*s,s]};
-  for(let r=0;r<MAP_H;r++)for(let c=0;c<MAP_W;c++){
+  const p=S.chars[S.active];
+  const view=34; // 以人物为中心看34格
+  const tf=(c,r)=>{const [px,py]=g2s(c-p.col,r-p.row);
+    return [W/2+px*(W/(view*TW*.72)),H/2+py*(W/(view*TW*.72))]};
+  for(let r=Math.floor(p.row-view/2);r<p.row+view/2;r+=1)
+  for(let c=Math.floor(p.col-view/2);c<p.col+view/2;c+=1){
+    if(c<0||r<0||c>=MAP_W||r>=MAP_H)continue;
     const t=MAP.layers.ground[r*MAP_W+c];
-    const [px,py,ss]=tf(c+.5,r+.5),hw=TW/2*ss,hh=TH/2*ss;
-    poly(x,[[px,py-hh],[px+hw,py],[px,py+hh],[px-hw,py]],GROUND_COLORS[t]);
+    if(t===0)continue;
+    const [px,py]=tf(c+.5,r+.5);
+    x.fillStyle=GROUND_COLORS[t];x.fillRect(px-2,py-1.4,4,2.8);
   }
   LOCATIONS.forEach(L=>{
     const [px,py]=tf(L.col+L.w/2,L.row+L.d/2);
-    x.fillStyle=CAT_COLORS[LOC_CATS[L.id]];
-    x.beginPath();x.arc(px,py,6,0,7);x.fill();
-    x.strokeStyle="#E8C98A";x.lineWidth=1.4;x.stroke();
-  });
-  Object.entries(S.chars).forEach(([id,p])=>{
-    const [px,py]=tf(p.col,p.row);
-    x.fillStyle=id==="dad"?"#4ec9c0":"#F0A84E";
+    if(px<0||px>W||py<0||py>H)return;
+    x.fillStyle=CAT_COLORS[L.cat];
     x.beginPath();x.arc(px,py,4.6,0,7);x.fill();
-    x.strokeStyle="#fff";x.lineWidth=1.6;x.stroke();
+    x.strokeStyle="#E8C98A";x.lineWidth=1.2;x.stroke();
+  });
+  Object.entries(S.chars).forEach(([id,ch])=>{
+    const [px,py]=tf(ch.col,ch.row);
+    x.fillStyle=id==="dad"?"#4ec9c0":"#F0A84E";
+    x.beginPath();x.arc(px,py,4,0,7);x.fill();
+    x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();
   });
 }
 
 /* 开始屏 */
 const hadSave=load();
-$("continueSub").textContent=hadSave?`第${S.day}天 · ${S.shared.coins}金币`:"新小镇";
+$("continueSub").textContent=hadSave?`第${S.day}天 · ${S.shared.coins}金币`:"新小镇 · 大世界";
 function begin(fresh){
   if(fresh){S=freshState();save()}
   started=true;
@@ -1560,20 +2417,25 @@ $("btnContinue").onclick=()=>begin(false);
 $("btnRestart").onclick=()=>begin(true);
 refreshHUD();
 
-/* 测试钩子（gamedev-web-game-playtest：状态可读、真实输入驱动） */
+/* 测试钩子（gamedev-web-game-playtest） */
 window.__engineTest={
   get state(){return S},get nav(){return nav},get started(){return started},
   teleport(c,r){const p=S.chars[S.active];p.col=c;p.row=r},
-  routeTo(id){const L=LOCATIONS.find(l=>l.id===id);const p=S.chars[S.active];
-    return findPath(p.col,p.row,L.door.col,L.door.row)},
-  startNavTo(id){return startNav(LOCATIONS.find(l=>l.id===id))},
-  depthOf(c,r){return c+r},
-  atlasFrames:Object.keys(ATLAS.frames).length,
-  gridRoundTrip(c,r){const [x,y]=g2s(c,r);return s2g(x,y)},
-  charScreenH(){return 96*SCALE/VH},
+  routeTo(id){const L=LOC_BY_ID[id];const p=S.chars[S.active];
+    const path=findPath(p.col,p.row,L.door.col,L.door.row);
+    return path?{len:path.length,path}:null},
+  startNavTo(id){return startNav(LOC_BY_ID[id])},
+  counts:{locations:LOCATIONS.length,npcs:Object.keys(NPCS).length,
+    actions:Object.keys(ACTIONS).length,events:EVENTS.length,
+    items:Object.keys(ITEMS).length,quests:QUESTS.length},
+  registries:{DISTRICTS,LOCATIONS,NPCS,ACTIONS,EVENTS,ITEMS,SKILLS,QUESTS,SHOPS},
+  applyEffects,triggerEvent,sleep,openMap,selectMapLoc,setMapRegion,
+  showBag,showPhone,showGrowth,showRest,showMore,enterInterior,doAction,
   get fade(){return fadeState},get labelId(){return currentLabelId},
   get mapState(){return mapState},get mapSel(){return mapSel},
-  openMap,selectMapLoc,occludedBy,
+  charScreenH(){return 96*SCALE/VH},
+  atlasFrames:Object.keys(ATLAS.frames).length,
+  gridRoundTrip(c,r){const [x,y]=g2s(c,r);return s2g(x,y)},
   begin
 };
 </script>
