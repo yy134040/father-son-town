@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>父子小镇 · 行走版2</title>
+<title>父子小镇 · 行走版3</title>
 <style>
 :root{
   --bg:#0B2226; --panel:#10282C; --panel2:#16323A;
@@ -422,6 +422,218 @@ body.sheet-open #joystick,body.sheet-open #enterBtn,body.sheet-open #minimap{opa
   border:1.5px solid #FFE3B0;box-shadow:0 6px 0 #8A5518;}
 #mapGo:active{transform:translateY(3px);box-shadow:0 3px 0 #8A5518;}
 
+
+/* ============ v3：边界绿篱 / 路线指引 / 建筑牌匾 / 小地图图标 / UI 全面缩小 ============ */
+.hedge{position:absolute;z-index:3;pointer-events:none;}
+.hedge-h{height:15px;transform:translateY(-50%);
+  background:
+    linear-gradient(180deg,transparent 5px,rgba(122,84,46,.95) 5px,rgba(122,84,46,.95) 8px,transparent 8px),
+    repeating-radial-gradient(circle at 8px 8px,#4C8A44 0 6px,#2F5D33 7px,rgba(47,93,51,0) 8.5px);
+  background-size:100% 100%,17px 15px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));}
+.hedge-v{width:15px;transform:translateX(-50%);
+  background:
+    linear-gradient(90deg,transparent 5px,rgba(122,84,46,.95) 5px,rgba(122,84,46,.95) 8px,transparent 8px),
+    repeating-radial-gradient(circle at 8px 8px,#4C8A44 0 6px,#2F5D33 7px,rgba(47,93,51,0) 8.5px);
+  background-size:100% 100%,15px 17px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));}
+#routeSvg{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none;}
+#routeSvg.show{display:block;}
+#routeLine{fill:none;stroke:#FFC978;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:30 24;opacity:.95;filter:drop-shadow(0 0 7px rgba(240,168,78,.9));
+  animation:routeFlow .7s linear infinite;}
+#routeLineBg{fill:none;stroke:rgba(58,42,16,.55);stroke-width:19;stroke-linecap:round;stroke-linejoin:round;}
+@keyframes routeFlow{to{stroke-dashoffset:-54;}}
+#routePin{position:absolute;z-index:6;width:0;height:0;display:none;pointer-events:none;}
+#routePin.show{display:block;}
+#routePin .pillar{position:absolute;left:-7px;bottom:0;width:14px;height:118px;border-radius:7px;
+  background:linear-gradient(180deg,rgba(255,220,150,0),rgba(255,201,120,.75));
+  filter:blur(1px);animation:pillarPulse 1.1s ease-in-out infinite;}
+#routePin .pin{position:absolute;left:-11px;bottom:104px;width:22px;height:22px;border-radius:50% 50% 50% 4px;
+  transform:rotate(-45deg);background:linear-gradient(180deg,#FFC978,#F0A84E);
+  border:2px solid #FFF8E8;box-shadow:0 5px 12px rgba(0,0,0,.5);}
+#routePin .base{position:absolute;left:-20px;bottom:-7px;width:40px;height:14px;border-radius:50%;
+  border:2.5px solid rgba(255,201,120,.95);box-shadow:0 0 12px rgba(240,168,78,.8);
+  animation:ringPulse 1.1s ease-in-out infinite;}
+@keyframes pillarPulse{0%,100%{opacity:.55}50%{opacity:1}}
+/* 建筑牌匾：镶嵌立面门头 */
+.loc-btn{transform:translate(-50%,-50%);min-width:48px;min-height:40px;align-items:center;}
+.loc-btn .plate{position:relative;font-size:13.5px;letter-spacing:.18em;text-indent:.18em;
+  color:#F3DFA8;background:linear-gradient(180deg,#2A5247,#17352F 72%);
+  border:1.5px solid #C9A24E;border-radius:4px;padding:4px 12px 5px;
+  box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,200,.25);
+  transform:rotate(-1.2deg) skewX(-4deg);}
+.loc-btn .plate::before,.loc-btn .plate::after{content:"";position:absolute;top:50%;width:4px;height:4px;
+  margin-top:-2px;border-radius:50%;background:#E8C98A;box-shadow:inset 0 1px 1px rgba(0,0,0,.6);}
+.loc-btn .plate::before{left:4px;} .loc-btn .plate::after{right:4px;}
+.loc-btn.here .plate{background:linear-gradient(180deg,#E8C98A,#D9A84E);color:#3A2A10;}
+/* 取消导航小按钮 */
+#navCancel{position:absolute;right:10px;z-index:21;display:none;align-items:center;justify-content:center;
+  bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  min-height:38px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:800;color:var(--gold-l);
+  background:rgba(13,34,38,.92);border:1px solid rgba(217,168,78,.7);box-shadow:var(--shadow);}
+#navCancel.show{display:flex;}
+body.sheet-open #navCancel{opacity:0;pointer-events:none;}
+/* ---- UI 全面缩小 ---- */
+.hud-top{top:calc(6px + env(safe-area-inset-top,0px));left:6px;right:6px;gap:6px;}
+.float-card{border-radius:10px;}
+#statusCard{max-width:224px;padding:4px;gap:3px;}
+.char-row{gap:6px;padding:3px 5px;border-radius:8px;min-height:38px;}
+.char-ava{width:26px;height:26px;}
+.char-main{gap:2px;}
+.char-top{gap:5px;}
+.char-name{font-size:12.5px;}
+.char-where{font-size:9.5px;}
+.bar{gap:4px;font-size:9px;}
+.bar .lab{width:20px;}
+.bar .track{height:4px;}
+.bar .num{width:19px;font-size:9.5px;}
+#dateCard{padding:4px 9px 5px;}
+.date-kicker{font-size:8.5px;letter-spacing:.08em;}
+.date-clock{font-size:17px;line-height:1.08;}
+#walletCard{min-width:86px;padding:5px 8px;}
+.wallet-row{gap:8px;}
+.wallet-lab{font-size:9.5px;}
+.wallet-num{font-size:13px;}
+.wallet-goal{margin-top:3px;padding-top:3px;font-size:8.5px;}
+.ticker{bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(430px,calc(100vw - 16px));padding:5px 9px;font-size:11px;border-radius:9px;gap:6px;}
+.bottom-nav{bottom:calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  padding:3px;border-radius:12px;gap:1px;}
+.nav-btn{min-width:45px;min-height:40px;font-size:9.5px;border-radius:9px;gap:1px;}
+.nav-btn svg{width:17px;height:17px;}
+#joystick{left:10px;width:92px;height:92px;opacity:.88;
+  bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+#joystick .joy-ring{inset:12px;}
+#joyKnob{width:38px;height:38px;margin:-19px 0 0 -19px;}
+#enterBtn{right:10px;min-height:40px;padding:0 14px;border-radius:10px;font-size:14px;gap:5px;
+  bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 5px 0 #8A5518,0 10px 20px rgba(0,0,0,.5);}
+#enterBtn:active{box-shadow:0 2px 0 #8A5518,0 6px 14px rgba(0,0,0,.5);}
+#minimap{right:8px;width:96px;height:48px;border-radius:8px;
+  top:calc(104px + env(safe-area-inset-top,0px));}
+#minimap .mm-dot{width:9px;height:9px;margin:-4.5px;border-width:1.5px;}
+#minimap .mm-pin{width:9px;height:9px;margin:-4.5px;border:1.5px solid #FFF8E8;box-sizing:border-box;}
+#soundBtn{right:8px;width:34px;height:34px;border-radius:9px;
+  top:calc(158px + env(safe-area-inset-top,0px));}
+#soundBtn svg{width:17px;height:17px;}
+.sprite .tag{font-size:9.5px;padding:0 6px;}
+.sprite .bubble{font-size:10.5px;padding:1px 6px;top:-11px;}
+/* 抽屉 / 事件 / 结算收紧 */
+.overlay.drawer .sheet{height:84dvh;border-radius:14px 14px 0 0;}
+.overlay.center .sheet{width:min(460px,95vw);border-radius:13px;}
+.sheet-head{padding:11px 14px 8px;}
+.kicker{font-size:9.5px;}
+.sheet-head h2{font-size:19px;margin:2px 0;padding-right:40px;}
+.sheet-head p{font-size:11.5px;line-height:1.5;}
+.sheet-close{top:9px;right:9px;width:34px;height:34px;border-radius:8px;font-size:14px;}
+.sheet-banner{height:124px;}
+.banner-text{left:14px;right:52px;bottom:8px;}
+.banner-text h2{font-size:21px;}
+.banner-text p{font-size:11px;line-height:1.45;}
+.sheet-body{padding:10px 13px 14px;}
+.sheet-foot{padding:9px 13px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+.sec-title{font-size:10px;margin:11px 2px 2px;}
+.action{gap:9px;padding:8px 3px;min-height:52px;}
+.action .ic{width:34px;height:34px;border-radius:8px;}
+.action .ic svg{width:19px;height:19px;}
+.action .name{font-size:13.5px;}
+.action .desc{font-size:11px;line-height:1.45;}
+.meta-time{font-size:10.5px;} .meta-cost{font-size:12px;} .chev{font-size:16px;}
+.chip{font-size:10px;padding:1.5px 7px;}
+.npc-card{gap:9px;padding:8px 3px;}
+.npc-card .face{width:40px;height:40px;}
+.npc-card .name{font-size:13.5px;}
+.npc-card .desc{font-size:11px;line-height:1.45;}
+.hearts{font-size:10.5px;}
+.talk-btn{min-height:38px;padding:6px 12px;font-size:12.5px;}
+.big-btn{min-height:43px;font-size:14.5px;margin-top:10px;border-radius:8px;}
+.big-btn svg{width:17px;height:17px;}
+.goal-desc{font-size:12.5px;line-height:1.6;margin-bottom:10px;}
+.prog{font-size:11.5px;margin-bottom:10px;gap:7px;}
+.goal-items{gap:6px;}
+.goal-item{padding:8px 4px;font-size:12px;border-radius:9px;}
+.goal-item svg{width:22px;height:22px;}
+.goal-item .price{font-size:10px;}
+.flavor{font-size:13.5px;line-height:1.65;margin-bottom:10px;}
+.change{padding:7px 2px;font-size:12.5px;}
+.change .val{font-size:14px;}
+.choice-btn{min-height:44px;padding:10px 12px;font-size:14px;margin-bottom:8px;border-radius:9px;}
+.quiz-q{font-size:30px;margin:8px 0 14px;}
+.quiz-opts{gap:8px;}
+.quiz-opt{min-height:48px;font-size:19px;}
+.quiz-feed{min-height:24px;font-size:13.5px;margin-top:10px;}
+.paper-mast{padding:13px 14px 7px;}
+.paper-brand{font-size:21px;}
+.paper-sub{font-size:10px;}
+.paper-title{font-size:19px;padding:9px 14px 1px;}
+.summary-cell{padding:8px 10px;}
+.summary-cell .k{font-size:10px;}
+.summary-cell .v{font-size:17px;}
+.final-art img{height:140px;}
+/* 地图面板：只剩小图标+名称 */
+#mapPanel{padding:8px;}
+.map-card{width:min(780px,97vw);border-radius:13px;}
+.map-head{padding:8px 12px 6px;gap:8px;}
+.map-head h2{font-size:16px;}
+.map-stage{margin:0 9px;border-radius:9px;}
+#mapRoute{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;}
+#mapRouteLine{fill:none;stroke:#FFC978;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:26 20;filter:drop-shadow(0 0 6px rgba(240,168,78,.9));
+  animation:routeFlow .7s linear infinite;}
+#mapRoutePin{fill:#F0A84E;stroke:#FFF8E8;stroke-width:5;}
+.map-pin{min-width:42px;min-height:42px;transform:translate(-50%,-78%);}
+.map-pin .pin-ic{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(16,40,44,.92);border:1.5px solid rgba(217,168,78,.85);color:var(--gold-l);
+  box-shadow:0 3px 8px rgba(0,0,0,.5);}
+.map-pin .pin-ic svg{width:16px;height:16px;}
+.map-pin .pin-name{font-size:10px;padding:1px 6px;margin:2px 0 0;border-radius:5px;}
+.map-pin.sel .pin-ic{background:linear-gradient(180deg,#FFC978,#F0A84E);color:#3A2A10;border-color:#FFF8E8;}
+.map-char{width:20px!important;height:20px!important;margin:-10px;border-width:2px;}
+.map-foot{gap:9px;padding:8px 12px calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+.map-foot .info b{font-size:13.5px;}
+#mapGo{min-height:40px;padding:0 18px;border-radius:9px;font-size:14px;box-shadow:0 4px 0 #8A5518;}
+@media (max-width:560px){
+  .hud-top{left:5px;right:5px;gap:4px;}
+  #statusCard{padding:3px;max-width:none;}
+  .char-row{gap:5px;padding:2px 4px;}
+  .char-ava{width:24px;height:24px;}
+  .char-name{font-size:12px;}
+  .bar .num{width:17px;font-size:9px;}
+  #dateCard{padding:3px 7px 4px;}
+  .date-kicker{font-size:8px;}
+  .date-clock{font-size:15.5px;}
+  #walletCard{min-width:76px;padding:4px 7px;}
+  .wallet-lab{font-size:9px;} .wallet-num{font-size:12px;} .wallet-goal{font-size:8px;}
+  .loc-btn .plate{font-size:12px;padding:3px 9px 4px;}
+  .nav-btn{min-width:43px;}
+  #minimap{width:84px;height:42px;top:calc(96px + env(safe-area-inset-top,0px));}
+  #soundBtn{top:calc(144px + env(safe-area-inset-top,0px));}
+  .sheet-banner{height:112px;}
+}
+@media (min-width:920px) and (orientation:landscape){
+  .overlay.drawer .sheet{width:24%;min-width:318px;max-width:396px;}
+  #statusCard{width:238px;max-width:238px;}
+  .date-clock{font-size:20px;}
+  .ticker{bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  #joystick{width:98px;height:98px;bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  #enterBtn{bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  #navCancel{bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  #minimap{width:118px;height:59px;top:calc(112px + env(safe-area-inset-top,0px));}
+  #soundBtn{top:calc(178px + env(safe-area-inset-top,0px));}
+}
+
+
+/* v3.1 状态卡双条并排再压高 */
+.char-main{grid-template-columns:1fr 1fr;column-gap:7px;}
+.char-top{grid-column:1/-1;}
+.bar .lab{display:none;}
+.ticker{width:min(324px,74vw);font-size:10.5px;line-height:1.4;padding:4px 8px;
+  bottom:calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+
+.sprite .tag{position:absolute;left:50%;top:-17px;transform:translateX(-50%);margin:0;}
+#routeLine{stroke-width:7;stroke-dasharray:22 18;}
+#routeLineBg{stroke-width:12;}
+.ticker{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ticker .dot{display:none;}
 </style>
 </head>
 <body>
@@ -447,6 +659,7 @@ body.sheet-open #joystick,body.sheet-open #enterBtn,body.sheet-open #minimap{opa
   <button id="soundBtn" aria-label="音效开关"></button>
   <div id="joystick" aria-label="移动摇杆"><div class="joy-ring"></div><div id="joyKnob"></div></div>
   <button id="enterBtn"></button>
+  <button id="navCancel">✕ 取消导航</button>
 
   <nav class="bottom-nav" aria-label="主导航">
     <button class="nav-btn primary" id="navMap">
@@ -488,10 +701,11 @@ body.sheet-open #joystick,body.sheet-open #enterBtn,body.sheet-open #minimap{opa
 
 <div id="mapPanel" role="dialog" aria-modal="true" aria-label="小镇地图">
   <div class="map-card">
-    <div class="map-head"><div><h2>小镇地图</h2><div class="sub">点图钉选地点，再点「前往」，当前角色会自己走过去（摇杆可打断）</div></div>
+    <div class="map-head"><h2>小镇地图</h2>
       <button class="sheet-close" id="mapClose" style="position:static;flex:none" aria-label="关闭地图">✕</button></div>
     <div class="map-stage" id="mapStage"><img id="mapBigImg" alt="小镇全景"></div>
-    <div class="map-foot"><div class="info"><b id="mapSelName">选一个地点</b><span id="mapSelDesc">金色图钉是 6 个地点，头像是爸爸和铭阳现在的位置。</span></div>
+    <div class="map-foot"><div class="info"><b id="mapSelName">选一个地点</b></div>
+      <button id="mapGo">前往</button></div>
       <button id="mapGo">前往</button></div>
   </div>
 </div>
@@ -717,6 +931,13 @@ var NPC_POS = {
   grandpa:{x:DOORS.library.x-185, y:DOORS.library.y+52},
   buddy:{x:DOORS.court.x+205, y:DOORS.court.y-30}
 };
+/* v3 边缘保护：可走范围严格钳制在底图内，四边绿篱围住；PAD 区只是不可达的远景背景 */
+var BOUNDS = {x1:PAD_X+28, y1:PAD_Y+28, x2:PAD_X+IMG_W-28, y2:PAD_Y+IMG_H-28};
+/* v3 建筑牌匾坐标（底图百分比）：贴在建筑立面门头上方，不悬空 */
+var PLAQUES = {
+  home:{x:91.3,y:36}, school:{x:12.5,y:30}, park:{x:35,y:15.5},
+  shop:{x:38,y:72}, library:{x:64.5,y:17}, court:{x:73,y:66}
+};
 var CAM = {x:WORLD.w/2, y:WORLD.h/2, scale:1, trans:null};
 var INPUT = {x:0, y:0, joy:false, keys:{}};
 var AUTO = null;            /* {x,y,locId,onArrive,stuck,lastX,lastY,detours} */
@@ -730,6 +951,8 @@ function charPos(who){
     var d = DOORS[c.loc] || DOORS.home;
     c.x = d.x + (who==="dad" ? -55 : 55); c.y = d.y + 45; c.face = who==="dad" ? 1 : -1;
   }
+  c.x = Math.min(BOUNDS.x2, Math.max(BOUNDS.x1, c.x));
+  c.y = Math.min(BOUNDS.y2, Math.max(BOUNDS.y1, c.y));
   return c;
 }
 function layoutMap(){
@@ -759,7 +982,7 @@ function snapCamTo(who){
 }
 function switchTo(who){
   if(S.active === who) return;
-  S.active = who; AUTO = null;
+  S.active = who; cancelNav();
   CAM.trans = {fx:CAM.x, fy:CAM.y, t:0};   /* 镜头滑到另一人后居中锁定 */
   save(); renderAll();
 }
@@ -777,9 +1000,9 @@ function hitsCollider(x, y){
 function moveChar(who, dx, dy){
   var c = charPos(who);
   var inside = hitsCollider(c.x, c.y);   /* 若已在碰撞内（旧存档/传送）允许走出，永不卡死 */
-  var nx = Math.min(WORLD.w-50, Math.max(50, c.x+dx));
+  var nx = Math.min(BOUNDS.x2, Math.max(BOUNDS.x1, c.x+dx));
   if(inside || !hitsCollider(nx, c.y)) c.x = nx;
-  var ny = Math.min(WORLD.h-40, Math.max(60, c.y+dy));
+  var ny = Math.min(BOUNDS.y2, Math.max(BOUNDS.y1, c.y+dy));
   if(inside || !hitsCollider(c.x, ny)) c.y = ny;
   if(dx > 0.4) c.face = 1; else if(dx < -0.4) c.face = -1;
 }
@@ -797,18 +1020,138 @@ function nearestEnter(who){
   });
   return best;
 }
-function autoWalkTo(x, y, locId, onArrive){
-  AUTO = {x:x, y:y, locId:locId||null, onArrive:onArrive||null,
-          stuck:0, lastX:charPos(S.active).x, lastY:charPos(S.active).y, detours:0, wx:null, wy:null};
+function clampToBounds(x, y){
+  return {x:Math.min(BOUNDS.x2, Math.max(BOUNDS.x1, x)),
+          y:Math.min(BOUNDS.y2, Math.max(BOUNDS.y1, y))};
 }
-function gotoLoc(locId){
+function pointBlocked(x, y, pad){
+  if(x<BOUNDS.x1 || x>BOUNDS.x2 || y<BOUNDS.y1 || y>BOUNDS.y2) return true;
+  for(var i=0;i<COLLIDERS.length;i++){
+    var r = COLLIDERS[i];
+    if(x>r.x-pad && x<r.x+r.w+pad && y>r.y-pad && y<r.y+r.h+pad) return true;
+  }
+  return false;
+}
+function lineClear(ax, ay, bx, by){
+  var d = dist(ax, ay, bx, by), steps = Math.max(1, Math.ceil(d/18));
+  for(var i=0;i<=steps;i++){
+    if(pointBlocked(ax+(bx-ax)*i/steps, ay+(by-ay)*i/steps, 10)) return false;
+  }
+  return true;
+}
+/* 网格 A* 寻路：绕开建筑碰撞，返回平滑后的路线点（不含起点，含终点） */
+function findPath(sx, sy, tx, ty){
+  var goal = clampToBounds(tx, ty); tx = goal.x; ty = goal.y;
+  if(lineClear(sx, sy, tx, ty)) return [{x:tx, y:ty}];
+  var CELL = 46;
+  var cols = Math.ceil((BOUNDS.x2-BOUNDS.x1)/CELL), rows = Math.ceil((BOUNDS.y2-BOUNDS.y1)/CELL);
+  function center(cx, cy){ return {x:BOUNDS.x1+(cx+.5)*CELL, y:BOUNDS.y1+(cy+.5)*CELL}; }
+  function cellOf(x, y){
+    return {cx:Math.min(cols-1, Math.max(0, Math.floor((x-BOUNDS.x1)/CELL))),
+            cy:Math.min(rows-1, Math.max(0, Math.floor((y-BOUNDS.y1)/CELL)))};
+  }
+  var blocked = new Uint8Array(cols*rows);
+  for(var cy=0;cy<rows;cy++) for(var cx=0;cx<cols;cx++){
+    var p = center(cx, cy);
+    if(pointBlocked(p.x, p.y, 16)) blocked[cy*cols+cx] = 1;
+  }
+  function nearestFree(c){
+    if(!blocked[c.cy*cols+c.cx]) return c;
+    for(var r=1;r<Math.max(cols,rows);r++){
+      var best=null, bd=1e18;
+      for(var dy=-r;dy<=r;dy++) for(var dx=-r;dx<=r;dx++){
+        if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue;
+        var nx=c.cx+dx, ny=c.cy+dy;
+        if(nx<0||ny<0||nx>=cols||ny>=rows||blocked[ny*cols+nx]) continue;
+        var d=dx*dx+dy*dy; if(d<bd){ bd=d; best={cx:nx,cy:ny}; }
+      }
+      if(best) return best;
+    }
+    return c;
+  }
+  var start = nearestFree(cellOf(sx, sy)), end = nearestFree(cellOf(tx, ty));
+  var N = cols*rows;
+  var gScore = new Float64Array(N).fill(Infinity), came = new Int32Array(N).fill(-1);
+  var closed = new Uint8Array(N), open = [];
+  var si = start.cy*cols+start.cx, ei = end.cy*cols+end.cx;
+  function heur(i){ var dx=(i%cols)-end.cx, dy=((i/cols)|0)-end.cy; return Math.sqrt(dx*dx+dy*dy)*CELL; }
+  gScore[si] = 0; open.push(si);
+  var DIRS = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+  while(open.length){
+    var bi = 0, bf = Infinity;
+    for(var oi=0;oi<open.length;oi++){ var f = gScore[open[oi]]+heur(open[oi]); if(f<bf){ bf=f; bi=oi; } }
+    var cur = open.splice(bi,1)[0];
+    if(cur === ei) break;
+    if(closed[cur]) continue;
+    closed[cur] = 1;
+    var ccx = cur%cols, ccy = (cur/cols)|0;
+    for(var di=0;di<DIRS.length;di++){
+      var nx = ccx+DIRS[di][0], ny = ccy+DIRS[di][1];
+      if(nx<0||ny<0||nx>=cols||ny>=rows) continue;
+      var ni = ny*cols+nx;
+      if(blocked[ni] || closed[ni]) continue;
+      if(DIRS[di][0] && DIRS[di][1] && (blocked[ccy*cols+nx] || blocked[ny*cols+ccx])) continue; /* 防切角 */
+      var ng = gScore[cur] + DIRS[di][2]*CELL;
+      if(ng < gScore[ni]){ gScore[ni] = ng; came[ni] = cur; open.push(ni); }
+    }
+  }
+  if(came[ei] === -1 && ei !== si) return [{x:tx, y:ty}];   /* 兜底直达（理论不发生） */
+  var cells = [], cur2 = ei;
+  while(cur2 !== -1){ cells.push(cur2); if(cur2 === si) break; cur2 = came[cur2]; }
+  cells.reverse();
+  var pts = cells.map(function(i){ return center(i%cols, (i/cols)|0); });
+  var lastP = pts[pts.length-1];
+  if(!lineClear(lastP.x, lastP.y, tx, ty)){
+    var ec = center(end.cx, end.cy);
+    if(dist(ec.x, ec.y, lastP.x, lastP.y) > 4) pts.push(ec);
+  }
+  pts.push({x:tx, y:ty});
+  /* 路线平滑：直线可达就跳过中间点 */
+  var smooth = [], anchor = {x:sx, y:sy}, idx = 0;
+  while(idx < pts.length){
+    var far = idx;
+    for(var j=pts.length-1;j>idx;j--){
+      if(lineClear(anchor.x, anchor.y, pts[j].x, pts[j].y)){ far = j; break; }
+    }
+    smooth.push(pts[far]); anchor = pts[far]; idx = far+1;
+  }
+  return smooth;
+}
+function drawRoute(){
+  var svg = $("routeSvg"), line = $("routeLine"), bg = $("routeLineBg"),
+      pin = $("routePin"), cancel = $("navCancel");
+  if(!svg) return;
+  if(!AUTO || !AUTO.path || !AUTO.path.length){
+    svg.classList.remove("show"); pin.classList.remove("show");
+    if(cancel) cancel.classList.remove("show");
+    return;
+  }
+  var c = charPos(S.active);
+  var pts = [c].concat(AUTO.path).map(function(p){ return p.x.toFixed(0)+","+p.y.toFixed(0); }).join(" ");
+  line.setAttribute("points", pts); bg.setAttribute("points", pts);
+  svg.classList.add("show");
+  pin.style.left = (AUTO.finalX/WORLD.w*100)+"%";
+  pin.style.top = (AUTO.finalY/WORLD.h*100)+"%";
+  pin.classList.add("show");
+  if(cancel) cancel.classList.add("show");
+}
+function cancelNav(){ AUTO = null; drawRoute(); }
+function autoWalkTo(x, y, locId, onArrive){
+  var c = charPos(S.active), goal = clampToBounds(x, y);
+  var path = findPath(c.x, c.y, goal.x, goal.y);
+  AUTO = {x:path[0].x, y:path[0].y, finalX:goal.x, finalY:goal.y, path:path,
+          locId:locId||null, onArrive:onArrive||null,
+          stuck:0, lastX:c.x, lastY:c.y, replans:0};
+  drawRoute();
+}
+function navigateToLoc(locId){
   if(S.over){ showFinal(goalDone()); return; }
   var d = DOORS[locId];
   autoWalkTo(d.x, d.y+d.dy, locId, function(){ enterLoc(locId); });
 }
 function enterLoc(locId){
   var c = S.chars[S.active];
-  c.loc = locId; AUTO = null;
+  c.loc = locId; cancelNav();
   sfx("pop"); save(); renderAll();
   openLocPanel(locId);
 }
@@ -834,41 +1177,41 @@ function gameLoop(ts){
   if(!sheetOpen && !S.over){
     var v = inputVector();
     if(v.mag > 0.12){
-      AUTO = null;                       /* 摇杆/键盘打断自动前往 */
+      cancelNav();                       /* 摇杆/键盘打断导航并清除路线 */
       var sp = 340 * v.mag;
       moveChar(who, v.x*sp*dt, v.y*sp*dt);
       moving = true;
     }else if(AUTO){
-      var tx = AUTO.wx!=null ? AUTO.wx : AUTO.x;
-      var ty = AUTO.wy!=null ? AUTO.wy : AUTO.y;
-      var d = dist(c.x, c.y, tx, ty);
-      if(d < 26){
-        if(AUTO.wx != null){ AUTO.wx = AUTO.wy = null; AUTO.stuck = 0; }
-        else{
+      var wp = AUTO.path[0];
+      var d = dist(c.x, c.y, wp.x, wp.y);
+      var isFinal = AUTO.path.length === 1;
+      if(d < (isFinal ? 30 : 34)){
+        AUTO.path.shift();
+        if(!AUTO.path.length){
           var cb = AUTO.onArrive, lid = AUTO.locId;
-          AUTO = null;
+          cancelNav();
           if(lid) S.chars[who].loc = lid;
           save(); renderAll();
           if(cb) cb();
-        }
+        }else{ AUTO.x = AUTO.path[0].x; AUTO.y = AUTO.path[0].y; }
       }else{
-        var sp2 = 360;
-        moveChar(who, (tx-c.x)/d*sp2*dt, (ty-c.y)/d*sp2*dt);
+        var sp2 = 385;
+        moveChar(who, (wp.x-c.x)/d*sp2*dt, (wp.y-c.y)/d*sp2*dt);
         moving = true;
-        /* 卡住检测：绕行到目标上下方再继续 */
         AUTO.stuck += dt;
-        if(AUTO.stuck > 0.85){
+        if(AUTO.stuck > 0.9){
           var moved = dist(c.x, c.y, AUTO.lastX, AUTO.lastY);
           AUTO.lastX = c.x; AUTO.lastY = c.y; AUTO.stuck = 0;
-          if(moved < 26 && AUTO.detours < 4){
-            AUTO.detours++;
-            AUTO.wx = c.x + (AUTO.x>=c.x ? 150 : -150);
-            AUTO.wy = Math.min(WORLD.h-120, Math.max(140, AUTO.y + (AUTO.detours%2 ? 330 : -330)));
+          if(moved < 24 && AUTO.replans < 3){   /* 异常卡住则重新规划 */
+            AUTO.replans++;
+            AUTO.path = findPath(c.x, c.y, AUTO.finalX, AUTO.finalY);
+            AUTO.x = AUTO.path[0].x; AUTO.y = AUTO.path[0].y;
           }
         }
       }
     }
   }
+  drawRoute();
   /* 精灵位置 / 朝向 / 走动浮动 / 层级 */
   ["dad","kid"].forEach(function(w){
     var el = $("sprite-"+w); if(!el) return;
@@ -993,6 +1336,7 @@ function initJoystick(){
   });
 }
 function initEnterBtn(){
+  $("navCancel").addEventListener("click", function(){ sfx("tap"); cancelNav(); });
   $("enterBtn").addEventListener("click", function(){
     if(!ENTER_TARGET) return;
     if(ENTER_TARGET.kind==="loc") enterLoc(ENTER_TARGET.id);
@@ -1004,13 +1348,16 @@ function initEnterBtn(){
 }
 /* 全屏地图面板 */
 var MAP_SEL = null;
+var LOC_ICON = {home:"rest", school:"school", park:"play", shop:"shop", library:"book", court:"ball"};
 function buildMapPanel(){
   var stage = $("mapStage");
   if(stage.querySelector(".map-pin")) return;
-  var html = "";
+  var html = '<svg id="mapRoute" viewBox="0 0 ' + IMG_W + ' ' + IMG_H + '" preserveAspectRatio="none">'
+    + '<polyline id="mapRouteLine" points=""/><circle id="mapRoutePin" r="17" cx="-100" cy="-100"/></svg>';
   LOC_ORDER.forEach(function(id){
     html += '<button class="map-pin" data-pin="' + id + '" style="left:' + LOCS[id].x + '%;top:' + LOCS[id].y + '%" aria-label="' + LOCS[id].name + '">'
-      + '<span class="pin-name">' + LOCS[id].name + '</span><span class="pin-dot"></span></button>';
+      + '<span class="pin-ic">' + ICON[LOC_ICON[id]] + '</span>'
+      + '<span class="pin-name">' + LOCS[id].name + '</span></button>';
   });
   ["dad","kid"].forEach(function(w){
     html += '<img class="map-char" id="mapchar-' + w + '" src="' + IMG["port_"+w] + '" alt="">';
@@ -1026,7 +1373,18 @@ function selectMapPin(id){
     p.classList.toggle("sel", p.dataset.pin===id);
   });
   $("mapSelName").textContent = LOCS[id].name;
-  $("mapSelDesc").textContent = LOCS[id].desc;
+  /* 选中即规划路线并在地图上画出（金色虚线+终点图钉） */
+  var c = charPos(S.active), d = DOORS[id];
+  var path = findPath(c.x, c.y, d.x, d.y+d.dy);
+  var pts = [c].concat(path).map(function(p){
+    return (p.x-PAD_X).toFixed(0)+","+(p.y-PAD_Y).toFixed(0);
+  }).join(" ");
+  var line = $("mapRouteLine"), pin = $("mapRoutePin");
+  if(line) line.setAttribute("points", pts);
+  if(pin){
+    var g = clampToBounds(d.x, d.y+d.dy);
+    pin.setAttribute("cx", g.x-PAD_X); pin.setAttribute("cy", g.y-PAD_Y);
+  }
 }
 function openMapPanel(){
   buildMapPanel();
@@ -1211,8 +1569,19 @@ function renderScene(){
   var inner = $("mapInner");
   if(!inner.querySelector(".loc-btn")){
     var html = "";
+    /* 边界绿篱：围住可走区，一眼看清边界 */
+    var bx1 = BOUNDS.x1/WORLD.w*100, bx2 = BOUNDS.x2/WORLD.w*100,
+        by1 = BOUNDS.y1/WORLD.h*100, by2 = BOUNDS.y2/WORLD.h*100;
+    html += '<div class="hedge hedge-h" style="left:'+bx1+'%;top:'+by1+'%;width:'+(bx2-bx1)+'%"></div>'
+          + '<div class="hedge hedge-h" style="left:'+bx1+'%;top:'+by2+'%;width:'+(bx2-bx1)+'%"></div>'
+          + '<div class="hedge hedge-v" style="left:'+bx1+'%;top:'+by1+'%;height:'+(by2-by1)+'%"></div>'
+          + '<div class="hedge hedge-v" style="left:'+bx2+'%;top:'+by1+'%;height:'+(by2-by1)+'%"></div>';
+    /* 导航路线指引层：地面金色虚线 + 终点光柱图钉 */
+    html += '<svg id="routeSvg" viewBox="0 0 ' + WORLD.w + ' ' + WORLD.h + '" preserveAspectRatio="none">'
+          + '<polyline id="routeLineBg" points=""/><polyline id="routeLine" points=""/></svg>'
+          + '<div id="routePin"><span class="pillar"></span><span class="pin"></span><span class="base"></span></div>';
     LOC_ORDER.forEach(function(id){
-      html += '<button class="loc-btn" data-loc="' + id + '" style="left:' + ((PAD_X+LOCS[id].x/100*IMG_W)/WORLD.w*100) + '%;top:' + ((PAD_Y+LOCS[id].plateY/100*IMG_H)/WORLD.h*100) + '%" aria-label="走去' + LOCS[id].name + '"><span class="plate">' + LOCS[id].name + '</span></button>';
+      html += '<button class="loc-btn" data-loc="' + id + '" style="left:' + ((PAD_X+PLAQUES[id].x/100*IMG_W)/WORLD.w*100) + '%;top:' + ((PAD_Y+PLAQUES[id].y/100*IMG_H)/WORLD.h*100) + '%" aria-label="走去' + LOCS[id].name + '"><span class="plate">' + LOCS[id].name + '</span></button>';
     });
     Object.keys(NPC_POS).forEach(function(nid){
       var p = NPC_POS[nid];
@@ -1400,13 +1769,10 @@ function heartsHTML(favor){
 /* ================= 地点面板 ================= */
 function gotoLoc(locId){
   if(S.over){ showFinal(goalDone()); return; }
-  var c = S.chars[S.active];
-  var moved = c.loc !== locId;
-  c.loc = locId;
-  sfx(moved ? "pop" : "tap");
-  save(); renderAll();
-  panToLoc(locId, true);
-  setTimeout(function(){ openLocPanel(locId); }, moved ? 420 : 0);
+  var c = charPos(S.active), d = DOORS[locId];
+  if(dist(c.x, c.y, d.x, d.y+d.dy) < 200){ enterLoc(locId); return; }
+  sfx("tap");
+  navigateToLoc(locId);   /* 点牌匾：规划路线+地面指引，沿路线走过去再进地点 */
 }
 
 function openLocPanel(locId){
@@ -1861,10 +2227,22 @@ window.__townTest = {
   pos:function(who){ var c = charPos(who||S.active); return {x:c.x, y:c.y, loc:c.loc}; },
   cam:function(){ return {x:CAM.x, y:CAM.y, scale:CAM.scale}; },
   doors:DOORS, world:WORLD,
-  teleport:function(who,x,y){ var c = charPos(who); c.x = x; c.y = y; },
+  teleport:function(who,x,y){ var c = charPos(who), p = clampToBounds(x,y); c.x = p.x; c.y = p.y; },
   setActive:function(who){ switchTo(who); },
   switchTo:switchTo, colliders:COLLIDERS, img:{w:IMG_W,h:IMG_H,padX:PAD_X,padY:PAD_Y},
   auto:function(){ return AUTO; },
+  bounds:BOUNDS, plaques:PLAQUES, collidersList:COLLIDERS,
+  route:function(){
+    if(!AUTO || !AUTO.path) return null;
+    var c = charPos(S.active);
+    return {points:[{x:c.x,y:c.y}].concat(AUTO.path),
+            target:{x:AUTO.finalX, y:AUTO.finalY}, locId:AUTO.locId};
+  },
+  planTo:function(locId){
+    var c = charPos(S.active), d = DOORS[locId];
+    return findPath(c.x, c.y, d.x, d.y+d.dy);
+  },
+  gotoLoc:gotoLoc, cancelNav:cancelNav, pointBlocked:pointBlocked,
   enterTarget:function(){ return ENTER_TARGET; },
   enterGame:enterGame
 };
